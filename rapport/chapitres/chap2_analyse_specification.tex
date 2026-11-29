@@ -1,0 +1,128 @@
+\chapter{\bichap{ANALYSE}{ET SPÉCIFICATION}}
+
+\section{\bicsec{OBJECTIFS}{}}
+
+L’objectif principal de GlobalFoot est de proposer une base de données capable de représenter le football professionnel dans sa globalité. Le système ne se limite pas aux matchs ou aux joueurs. Il prend aussi en compte la gouvernance, les infrastructures, les contrats, les transferts, le suivi médical, les événements de jeu, les paris sportifs, la billetterie et les aspects commerciaux.
+
+D’un point de vue fonctionnel, le projet cherche à répondre à des besoins concrets :
+
+\begin{itemize}
+    \item Gérer la structure du football mondial, depuis les confédérations jusqu’aux fédérations nationales, ligues et commissions spécialisées.
+    \item Suivre les clubs, les sélections nationales, les équipes réserves et les infrastructures qui leur sont liées comme les stades, les centres d’entraînement ou les académies.
+    \item Enregistrer les informations importantes sur les acteurs du football, notamment les joueurs, entraîneurs, arbitres, membres du staff médical, recruteurs et dirigeants.
+    \item Gérer les contrats, les transferts, les blessures et les contrôles médicaux afin d’avoir un suivi réaliste de la carrière des joueurs.
+    \item Organiser les compétitions, planifier les matchs, désigner les officiels et enregistrer les feuilles de match.
+    \item Suivre le déroulement d’un match avec ses événements : buts, cartons, remplacements, tirs au but, actions tactiques et occasions.
+    \item Prendre en charge les activités autour du match comme les cotes, les paris, les sponsors, les billets, les abonnements et les droits média.
+    \item Permettre l’exploitation des données directement en SQL objet et en PL/SQL, en utilisant les types, les références, les collections, les triggers et les vues objet.
+\end{itemize}
+
+\section{\bicsec{ANALYSE}{DES BESOINS}}
+
+Avant de passer à la conception, il était important de comprendre qui utilise le système et ce que chaque acteur attend. Dans le football professionnel, plusieurs profils interviennent autour des mêmes données.
+
+\begin{itemize}
+    \item \textbf{Les instances dirigeantes} ont besoin de suivre la structure du football : confédérations, fédérations, ligues, commissions et règles disciplinaires.
+    \item \textbf{Les clubs et sélections} doivent gérer leurs effectifs, leurs infrastructures, leurs contrats, leurs transferts et l’état médical des joueurs.
+    \item \textbf{Les organisateurs et arbitres} s’occupent des compétitions, des matchs, des feuilles de match, des événements de jeu et des décisions arbitrales.
+    \item \textbf{Les partenaires commerciaux} suivent les sponsors, les droits média, les billets, les abonnements, la sécurité et les activités liées aux paris sportifs.
+\end{itemize}
+
+Cette diversité montre qu’une simple base relationnelle peut vite devenir lourde. Le modèle objet permet de mieux organiser ces entités et de garder des liens clairs entre elles.
+
+\section{\bicsec{FONCTIONNALITÉS}{PRINCIPALES}}
+
+Cette section regroupe les principales fonctionnalités du système. Pour chaque domaine, je présente ce que l’utilisateur peut faire dans GlobalFoot, ainsi que les règles métier importantes à respecter.
+
+\subsection{\bicsec{GOUVERNANCE}{ET ORGANISATION TERRITORIALE}}
+\textbf{Cas d’utilisation :} l’administrateur peut créer une confédération, ajouter une association nationale, rattacher une ville, définir une ligue ou gérer une commission spécialisée. Il peut aussi consulter la hiérarchie des instances du football mondial.
+
+\textbf{Règles métier :} les codes des confédérations et des associations doivent respecter un format valide. Une fédération doit être rattachée à une confédération existante. Les dates de fondation et d’affiliation doivent rester cohérentes. Une instance ne doit pas être supprimée si d’autres entités en dépendent encore.
+
+\subsection{\bicsec{INFRASTRUCTURES}{SPORTIVES ET COMMERCIALES}}
+\textbf{Cas d’utilisation :} le système permet d’enregistrer un stade, un centre d’entraînement, une académie, une salle de rééducation, une boutique, un musée ou une zone VIP. Chaque installation est liée à une ville et peut être rattachée à un club.
+
+\textbf{Règles métier :} la capacité d’un stade doit être positive et conforme aux normes attendues. Les informations financières ou de capacité ne peuvent pas être négatives. Certaines installations doivent rester uniques pour un même club, selon leur rôle.
+
+\subsection{\bicsec{ACTEURS,}{CONTRATS, TRANSFERTS ET SUIVI MÉDICAL}}
+\textbf{Cas d’utilisation :} l’utilisateur peut ajouter un joueur, un entraîneur, un arbitre, un médecin ou un dirigeant. Il peut aussi créer un contrat, enregistrer un transfert, déclarer une blessure ou suivre la disponibilité d’un joueur.
+
+\textbf{Règles métier :} l’âge, la taille, le poids ou les documents administratifs doivent respecter les contraintes définies. Un joueur ne peut pas avoir deux contrats actifs en conflit dans le même contexte. Un transfert doit se faire entre deux clubs différents. Une blessure doit avoir des dates cohérentes et ne pas se chevaucher avec une autre blessure active.
+
+\subsection{\bicsec{COMPÉTITIONS,}{MATCHS ET ÉVÉNEMENTS DE JEU}}
+\textbf{Cas d’utilisation :} le système permet de créer une compétition, programmer un match, affecter les arbitres, saisir la feuille de match, enregistrer les buts, cartons, remplacements et statistiques. Après le match, le classement peut être mis à jour.
+
+\textbf{Règles métier :} une équipe ne peut pas jouer contre elle même. Un match doit être lié à une compétition valide. Les événements doivent respecter la minute, le type d’action et le contexte du match. Les statistiques comme la possession ou les tirs doivent rester cohérentes.
+
+\subsection{\bicsec{PARIS SPORTIFS,}{BILLETTERIE ET ADMINISTRATION}}
+\textbf{Cas d’utilisation :} le système gère les bookmakers, les marchés de paris, les cotes, les historiques de cotes, les billets, les abonnements, les sponsors, les tenues, la sécurité et les droits média.
+
+\textbf{Règles métier :} une cote doit être supérieure à 1. Les mises doivent respecter les limites définies. Un billet ne peut pas être vendu après le début du match. Les abonnements, droits média et services associés doivent respecter les dates et contraintes de disponibilité.
+
+\section{\bicsec{EXIGENCES}{FONCTIONNELLES DÉTAILLÉES}}
+
+Le tableau suivant résume les principales exigences fonctionnelles du système.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Exigences fonctionnelles principales par domaine}
+\label{tab:exigences_fonctionnelles}
+\begin{tabular}{|c|l|p{7.8cm}|l|}
+\hline
+\rowcolor{BrandLight} \textbf{ID} & \textbf{Domaine} & \textbf{Exigence fonctionnelle} & \textbf{Priorité} \\
+\hline
+EF-01 & Gouvernance & Créer une confédération avec ses informations principales & Haute \\
+\hline
+EF-02 & Gouvernance & Rattacher une association nationale à une confédération & Haute \\
+\hline
+EF-03 & Infrastructures & Enregistrer un stade et le relier à une ville et à un club & Haute \\
+\hline
+EF-04 & Acteurs & Ajouter un joueur avec son poste, son club et ses informations sportives & Haute \\
+\hline
+EF-05 & Effectifs & Gérer un transfert entre deux clubs différents & Haute \\
+\hline
+EF-06 & Compétitions & Créer un championnat ou une coupe avec ses paramètres & Haute \\
+\hline
+EF-07 & Matchs & Planifier un match avec équipes, arbitres et stade & Haute \\
+\hline
+EF-08 & Événements & Enregistrer les événements de jeu pendant un match & Haute \\
+\hline
+EF-09 & Paris & Publier et suivre les cotes proposées par les bookmakers & Haute \\
+\hline
+EF-10 & Billetterie & Gérer les billets et les abonnements des supporters & Moyenne \\
+\hline
+EF-11 & Administration & Suivre les sponsors, équipementiers, tenues et droits média & Moyenne \\
+\hline
+EF-12 & Exploitation & Gérer les services de sécurité, nutrition et hospitalité VIP & Moyenne \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{\bicsec{SCÉNARIOS}{D'UTILISATION CLÉS}}
+
+\subsection{\bicsec{S1 :}{GESTION COMPLÈTE D'UNE RENCONTRE}}
+Une compétition est déjà créée et deux clubs doivent s’affronter. L’organisateur programme le match dans un stade, affecte les arbitres et ouvre la billetterie. Pendant la rencontre, les événements sont enregistrés en temps réel : buts, cartons, remplacements et actions importantes. À la fin du match, le score est validé, les statistiques sont mises à jour et le classement de la compétition peut être recalculé.
+
+\subsection{\bicsec{S2 :}{TRANSFERT D'UN JOUEUR ENTRE DEUX CLUBS}}
+Pendant la période de mercato, un club souhaite recruter un joueur appartenant à un autre club. Le système vérifie d’abord la cohérence des informations : clubs différents, contrat, dates et statut du joueur. Ensuite, le transfert est enregistré avec son montant et ses conditions. Un nouveau contrat peut être créé avec le club de destination, ce qui permet de garder un historique complet.
+
+\subsection{\bicsec{S3 :}{COTATION ET PRISE DE PARIS SPORTIFS}}
+Avant un match, plusieurs bookmakers proposent des cotes sur différents marchés. Le système enregistre la cote initiale, la cote actuelle et les éventuelles variations dans l’historique. Les limites de mise sont contrôlées pour éviter les erreurs. Une fois le match commencé, les règles métier peuvent bloquer certaines modifications pour garder la cohérence des paris.
+
+\section{\bicsec{MODÉLISATION}{TERRITORIALE ET INTÉGRITÉ MÉTIER}}
+
+La structure territoriale du football suit une logique hiérarchique. Les confédérations regroupent des associations nationales, qui elles mêmes organisent des compétitions, des clubs et des infrastructures dans différentes villes. Cette organisation aide à garder des données cohérentes et facilite les contrôles d’intégrité.
+
+\begin{landscape}
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{09_decoupage_territorial_hierarchie_pyramidale}
+\end{center}
+\vspace*{\fill}
+\end{landscape}
+
+\section{\bicsec{CONCLUSION}{DU CHAPITRE}}
+
+Ce chapitre a permis de clarifier les objectifs du projet, les besoins des utilisateurs et les fonctionnalités principales de GlobalFoot. La prochaine étape consiste à présenter la conception détaillée du système, avec la structure des classes, les relations entre objets et l’organisation des différents modules.

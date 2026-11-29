@@ -1,0 +1,386 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome false
+skinparam packageStyle rectangle
+
+title Diagramme Unifié — GlobalFoot (64 classes)
+
+package "Package 1 — Gouvernance & Institutions" {
+    class EntiteGouvernance <<abstract>> {
+        + entite_id : NUMBER
+        + nom : VARCHAR2(150)
+        + siege : VARCHAR2(200)
+        + annee_fondation : NUMBER(4)
+        + president : VARCHAR2(100)
+        + site_web : VARCHAR2(200)
+        + budget_annuel : NUMBER(12,2)
+        + est_actif : NUMBER(1)
+    }
+    class Confédération {
+        + confed_id : NUMBER
+        + code_abbr : VARCHAR2(15)
+        + nom : VARCHAR2(100)
+        + region : VARCHAR2(100)
+    }
+    class AssociationNationale {
+        + assoc_id : NUMBER
+        + code_fifa : VARCHAR2(3)
+        + nom : VARCHAR2(100)
+        + classement_fifa : NUMBER
+    }
+    class Ligue {
+        + ligue_id : NUMBER
+        + code_division : VARCHAR2(20)
+        + nom : VARCHAR2(100)
+        + niveau : NUMBER
+    }
+    class CommissionDiscipline {
+        + commission_id : NUMBER
+        + nom : VARCHAR2(150)
+        + est_active : NUMBER(1)
+    }
+    class CommissionArbitrage {
+        + commission_id : NUMBER
+        + nom : VARCHAR2(150)
+        + est_active : NUMBER(1)
+    }
+    class OrganeAntidopage {
+        + organe_id : NUMBER
+        + nom : VARCHAR2(150)
+        + est_actif : NUMBER(1)
+    }
+    class LigueContinentale {
+        + ligue_id : NUMBER
+        + nom : VARCHAR2(150)
+        + est_active : NUMBER(1)
+    }
+}
+
+package "Package 2 — Infrastructures & Équipements" {
+    class InstallationSportive <<abstract>> {
+        + installation_id : NUMBER
+        + nom : VARCHAR2(150)
+        + capacite : NUMBER
+    }
+    class Stade {
+        + type_pelouse : VARCHAR2(50)
+        + nom_commercial : VARCHAR2(150)
+        + club_domicile_ref : REF Club_t
+    }
+    class CentreEntrainement {
+        + centre_id : NUMBER
+        + nom : VARCHAR2(150)
+        + club_ref : REF Club_t
+    }
+    class AcademieJeunesse {
+        + academie_id : NUMBER
+        + nom : VARCHAR2(150)
+        + club_ref : REF Club_t
+    }
+    class SalleReeducation {
+        + salle_id : NUMBER
+        + nom : VARCHAR2(150)
+        + club_ref : REF Club_t
+    }
+    class BoutiqueOfficielle {
+        + boutique_id : NUMBER
+        + nom : VARCHAR2(150)
+        + club_ref : REF Club_t
+    }
+    class MuseeClub {
+        + musee_id : NUMBER
+        + nom : VARCHAR2(150)
+        + club_ref : REF Club_t
+    }
+    class ZoneVIP {
+        + zone_id : NUMBER
+        + nom : VARCHAR2(150)
+        + stade_ref : REF Stade_t
+    }
+}
+
+package "Package 3 — Personnes & Métiers" {
+    class Personne <<abstract>> {
+        + personne_id : NUMBER
+        + prenom : VARCHAR2(80)
+        + nom : VARCHAR2(80)
+        + date_naissance : DATE
+    }
+    class Joueur {
+        + maillot_club : NUMBER(2)
+        + valeur_marchande : NUMBER(12,2)
+        + club_employeur_ref : REF Club_t
+    }
+    class Entraineur {
+        + licence_entrainement : VARCHAR2(50)
+        + formation_preferee : VARCHAR2(20)
+    }
+    class Arbitre {
+        + niveau_arbitre : VARCHAR2(50)
+        + badge_fifa : NUMBER(1)
+    }
+    class AssistantArbitrage {
+        + role_assistant : VARCHAR2(50)
+        + badge_fifa : NUMBER(1)
+    }
+    class StaffMedical {
+        + staff_id : NUMBER
+        + specialite : VARCHAR2(100)
+        + club_ref : REF Club_t
+    }
+    class Recruteur {
+        + recruteur_id : NUMBER
+        + zone_geographique : VARCHAR2(200)
+        + club_ref : REF Club_t
+    }
+    class Dirigeant {
+        + dirigeant_id : NUMBER
+        + fonction : VARCHAR2(100)
+        + club_ref : REF Club_t
+    }
+}
+
+package "Package 4 — Équipes & Effectifs" {
+    class Equipe <<abstract>> {
+        + equipe_id : NUMBER
+        + nom : VARCHAR2(100)
+        + couleurs : VARCHAR2(100)
+        + budget : NUMBER(12,2)
+    }
+    class Club {
+        + stade_domicile_ref : REF Stade_t
+        + division_actuelle : VARCHAR2(50)
+    }
+    class EquipeNationale {
+        + code_fifa : VARCHAR2(10)
+        + classement_fifa : NUMBER
+    }
+    class Poste {
+        + poste_id : NUMBER
+        + code : VARCHAR2(10)
+        + libelle : VARCHAR2(50)
+    }
+    class ContratJoueur {
+        + contrat_id : NUMBER
+        + joueur_ref : REF Joueur_t
+        + club_ref : REF Club_t
+    }
+    class Transfert {
+        + transfert_id : NUMBER
+        + joueur_ref : REF Joueur_t
+        + club_origine_ref : REF Club_t
+        + club_destination_ref : REF Club_t
+    }
+    class Blessure {
+        + blessure_id : NUMBER
+        + joueur_ref : REF Joueur_t
+        + gravite : VARCHAR2(30)
+    }
+    class EquipeReserve {
+        + equipe_reserve_id : NUMBER
+        + club_ref : REF Club_t
+        + categorie_age : VARCHAR2(50)
+    }
+}
+
+package "Package 5 — Compétitions & Matchs" {
+    class Competition <<abstract>> {
+        + competition_id : NUMBER
+        + nom : VARCHAR2(100)
+        + saison : VARCHAR2(20)
+    }
+    class Championnat {
+        + code_division : VARCHAR2(20)
+        + niveau : NUMBER
+    }
+    class Coupe {
+        + nb_tours : NUMBER
+        + nom_trophée : VARCHAR2(200)
+    }
+    class TypeMatch {
+        + type_id : NUMBER
+        + libelle : VARCHAR2(100)
+    }
+    class Match {
+        + match_id : NUMBER
+        + date_match : TIMESTAMP
+        + statut : VARCHAR2(30)
+        + buts_domicile : NUMBER
+        + buts_exterieur : NUMBER
+    }
+    class MatchDetail {
+        + detail_id : NUMBER
+        + match_ref : REF Match_t
+        + equipe_ref : REF Equipe_t
+    }
+    class StatistiquesMatch {
+        + stat_id : NUMBER
+        + match_ref : REF Match_t
+        + possession_pct : NUMBER(5,2)
+    }
+    class Classement {
+        + classement_id : NUMBER
+        + position : NUMBER
+        + points : NUMBER
+    }
+}
+
+package "Package 6 — Événements & Statistiques" {
+    class EvenementJeu <<abstract>> {
+        + evenement_id : NUMBER
+        + minute : NUMBER
+        + mi_temps : NUMBER
+    }
+    class But {
+        + type_but : VARCHAR2(30)
+        + xg_but : NUMBER(5,2)
+    }
+    class Carton {
+        + type_carte : VARCHAR2(20)
+        + expulsion : NUMBER(1)
+    }
+    class Remplacement {
+        + flag_entree_sortie : VARCHAR2(10)
+        + ordre_substitution : NUMBER
+    }
+    class TirAuBut {
+        + numero_tir : NUMBER
+        + est_marque : NUMBER(1)
+    }
+    class ArbitreVideo {
+        + arbitre_video_id : NUMBER
+        + matchs_var : NUMBER
+    }
+    class ActionTactique {
+        + action_id : NUMBER
+        + type_action : VARCHAR2(50)
+    }
+    class OccasionBut {
+        + occasion_id : NUMBER
+        + xg : NUMBER(5,2)
+    }
+}
+
+package "Package 7 — Paris Sportifs & Finance" {
+    class Bookmaker {
+        + bookmaker_id : NUMBER
+        + nom : VARCHAR2(100)
+        + code_abbr : VARCHAR2(15)
+    }
+    class MarchePari {
+        + marche_id : NUMBER
+        + code : VARCHAR2(20)
+        + libelle : VARCHAR2(100)
+    }
+    class CoteMatch {
+        + cote_id : NUMBER
+        + cote_valeur : NUMBER(6,2)
+    }
+    class PariCombine {
+        + pari_id : NUMBER
+        + mise : NUMBER(10,2)
+    }
+    class GrillePari {
+        + grille_id : NUMBER
+        + nom_grille : VARCHAR2(100)
+    }
+    class HistoriqueCote {
+        + historique_id : NUMBER
+        + valeur_nouvelle : NUMBER(6,2)
+    }
+    class LimiteMise {
+        + limite_id : NUMBER
+        + limite_max : NUMBER(12,2)
+    }
+    class Sponsor {
+        + sponsor_id : NUMBER
+        + nom : VARCHAR2(100)
+        + budget_annuel : NUMBER(12,2)
+    }
+}
+
+package "Package 8 — Billetterie & Administration" {
+    class Equipementier {
+        + equipementier_id : NUMBER
+        + nom : VARCHAR2(100)
+    }
+    class Tenue {
+        + tenue_id : NUMBER
+        + type_tenue : VARCHAR2(30)
+    }
+    class Billet {
+        + billet_id : NUMBER
+        + prix : NUMBER(10,2)
+        + est_vendu : NUMBER(1)
+    }
+    class Abonnement {
+        + abonnement_id : NUMBER
+        + prix_annuel : NUMBER(10,2)
+        + estActif : NUMBER(1)
+    }
+    class ServiceSecurite {
+        + securite_id : NUMBER
+        + qualification : VARCHAR2(100)
+    }
+    class HospitaliteVIP {
+        + hospitalite_id : NUMBER
+        + prix_location_match : NUMBER(10,2)
+    }
+    class ServiceNutrition {
+        + nutrition_id : NUMBER
+        + specialite : VARCHAR2(100)
+    }
+    class DroitsMedia {
+        + media_id : NUMBER
+        + diffuseur : VARCHAR2(150)
+        + montant_contrat : NUMBER(12,2)
+    }
+}
+
+EntiteGouvernance <|-- Confédération
+EntiteGouvernance <|-- AssociationNationale
+EntiteGouvernance <|-- Ligue
+EntiteGouvernance <|-- CommissionDiscipline
+EntiteGouvernance <|-- CommissionArbitrage
+EntiteGouvernance <|-- OrganeAntidopage
+EntiteGouvernance <|-- LigueContinentale
+
+InstallationSportive <|-- Stade
+InstallationSportive <|-- CentreEntrainement
+InstallationSportive <|-- AcademieJeunesse
+InstallationSportive <|-- SalleReeducation
+InstallationSportive <|-- BoutiqueOfficielle
+InstallationSportive <|-- MuseeClub
+InstallationSportive <|-- ZoneVIP
+
+Personne <|-- Joueur
+Personne <|-- Entraineur
+Personne <|-- Arbitre
+Personne <|-- AssistantArbitrage
+Personne <|-- StaffMedical
+Personne <|-- Recruteur
+Personne <|-- Dirigeant
+
+Equipe <|-- Club
+Equipe <|-- EquipeNationale
+
+Competition <|-- Championnat
+Competition <|-- Coupe
+
+EvenementJeu <|-- But
+EvenementJeu <|-- Carton
+EvenementJeu <|-- Remplacement
+EvenementJeu <|-- TirAuBut
+
+Confédération "1" -- "*" AssociationNationale : affilie
+AssociationNationale "1" -- "*" Ligue : organise
+Competition "1" -- "*" Match : genere
+Match "1" -- "1..2" MatchDetail : detalle
+Match "1" -- "0..*" EvenementJeu : contient
+Bookmaker "1" -- "*" CoteMatch : propose
+MarchePari "1" -- "*" CoteMatch : propose
+Club "1" -- "0..*" Tenue : equipe
+Club "1" -- "0..*" Abonnement : souscrit
+Match "1" -- "0..*" Billet : vend
+
+@enduml

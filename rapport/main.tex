@@ -1,0 +1,83 @@
+%% ============================================================================
+% Rapport de projet : GlobalFoot
+% Système de Gestion du Football Professionnel
+% Master 1 MDLNT, ISI Tunis, Année universitaire 2026-2027
+% Identité visuelle : Rouge vif / Anthracite / Blanc
+%% ============================================================================
+
+\documentclass[french, a4paper, 12pt, oneside]{book}
+
+% Paquets de base
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{csquotes}
+\usepackage{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\usepackage[style=numeric, citestyle=numeric-comp]{biblatex}
+\addbibresource{references.bib}
+\usepackage[
+    per-mode=symbol,
+    output-decimal-marker={,},
+    separate-uncertainty=true,
+]{siunitx}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{setspace}
+\usepackage{graphicx}
+\graphicspath{{figures/}{../GlobalFoot/rapport/figures/}}
+\usepackage{pdfpages}
+\usepackage{relsize}
+\usepackage[nomain, acronym, nopostdot]{glossaries}
+\setacronymstyle{long-sm-short}
+\makenoidxglossaries
+\usepackage{caption}
+
+% Thème éditorial GlobalFoot (couleurs, TikZ, titlesec, fancyhdr)
+\usepackage{theme}
+
+\input{abreviaturas}
+
+\captionsetup[figure]{labelsep=colon}
+
+\begin{document}
+
+\glsunsetall
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\bibname}{Références bibliographiques}
+
+% Page de garde (couverture) : page 1 unique
+\input{capa}
+
+\clearpage
+% Résumé
+\input{resumo}
+
+\clearpage
+\tableofcontents
+
+\clearpage
+\pagestyle{fancy}
+\onehalfspacing
+\glsresetall
+
+\captionsetup[figure]{labelsep=colon}
+
+% Chapitres
+\input{chapitres/chap1_introduction}
+\input{chapitres/chap2_analyse_specification}
+\input{chapitres/chap3_conception_et_modules}
+\input{chapitres/chap4_modele_donnees_graphe}
+\input{chapitres/chap5_conclusion}
+
+\printbibliography
+
+\appendix
+\input{annexes}
+
+\end{document}

@@ -1,0 +1,150 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome false
+skinparam packageStyle rectangle
+
+title Package 8 — Billetterie & Administration
+
+package "Package 8 — Billetterie & Administration" {
+    class Sponsor {
+        + sponsor_id : NUMBER
+        + nom : VARCHAR2(100)
+        + secteur_activite : VARCHAR2(100)
+        + pays_origine : VARCHAR2(100)
+        + budget_annuel : NUMBER(12,2)
+        + date_debut_contrat : DATE
+        + date_fin_contrat : DATE
+        + type_partenariat : VARCHAR2(50)
+        + getSecteur() : VARCHAR2
+        + estPartenariatActif() : NUMBER
+        + getDureeContrat() : NUMBER
+    }
+
+    class Équipementier {
+        + equipementier_id : NUMBER
+        + nom : VARCHAR2(100)
+        + pays_origine : VARCHAR2(100)
+        + date_debut_contrat : DATE
+        + date_fin_contrat : DATE
+        + valeur_contrat : NUMBER(12,2)
+        + fournit_maillot : NUMBER(1)
+        + fournit_entrainement : NUMBER(1)
+        + fournit_voyage : NUMBER(1)
+        + getNomMarque() : VARCHAR2
+        + estContratActif() : NUMBER
+        + getValeurAnnuelle() : NUMBER
+    }
+
+    class Tenue {
+        + tenue_id : NUMBER
+        + club_ref : REF Club_t
+        + saison : VARCHAR2(20)
+        + type_tenue : VARCHAR2(30)
+        + couleur_principale : VARCHAR2(50)
+        + couleur_secondaire : VARCHAR2(50)
+        + sponsor_maillot_ref : REF Sponsor_t
+        + logo_equipementier_ref : REF Équipementier_t
+        + prix_vente_public : NUMBER(10,2)
+        + getTypeTenue() : VARCHAR2
+        + getPrixPublic() : NUMBER
+        + estTenueDomicile() : NUMBER
+    }
+
+    class Billet {
+        + billet_id : NUMBER
+        + match_ref : REF Match_t
+        + categorie_place : VARCHAR2(30)
+        + tribune : VARCHAR2(50)
+        + rang : NUMBER
+        + numero_place : NUMBER
+        + prix : NUMBER(10,2)
+        + date_achat : DATE
+        + est_vendu : NUMBER(1)
+        + nom_acheteur : VARCHAR2(100)
+        + getPrix() : NUMBER
+        + estDisponible() : NUMBER
+        + getInfoPlace() : VARCHAR2
+    }
+
+    class Abonnement {
+        + abonnement_id : NUMBER
+        + supporter_ref : REF Personne_t
+        + club_ref : REF Club_t
+        + categorie : VARCHAR2(50)
+        + prix_annuel : NUMBER(10,2)
+        + date_debut : DATE
+        + date_fin : DATE
+        + places_attribuees : NUMBER
+        + getPrixMensuel() : NUMBER
+        + estActif() : NUMBER
+        + getPlaces() : NUMBER
+    }
+
+    class ServiceSecurite {
+        + securite_id : NUMBER
+        + nom_prenom : VARCHAR2(100)
+        + qualification : VARCHAR2(100)
+        + match_ref : REF Match_t
+        + zone_responsabilite : VARCHAR2(100)
+        + heures_travail : NUMBER
+        + getQualification() : VARCHAR2
+        + getHeuresMensuelles() : NUMBER
+    }
+
+    class HospitaliteVIP {
+        + hospitalite_id : NUMBER
+        + nom : VARCHAR2(150)
+        + stade_ref : REF Stade_t
+        + capacite : NUMBER
+        + type_zone : VARCHAR2(50)
+        + prix_location_match : NUMBER(10,2)
+        + services_inclus : VARCHAR2(500)
+        + est_disponible : NUMBER(1)
+        + getCapacite() : NUMBER
+        + getPrixLocation() : NUMBER
+        + getServicesInclus() : VARCHAR2
+        + estDisponible() : NUMBER
+    }
+
+    class ServiceNutrition {
+        + nutrition_id : NUMBER
+        + nom_nutritionniste : VARCHAR2(100)
+        + club_ref : REF Club_t
+        + specialite : VARCHAR2(100)
+        + plans_repas : VARCHAR2(1000)
+        + suivi_poids : NUMBER(1)
+        + supplements : VARCHAR2(500)
+        + consultations_par_semaine : NUMBER
+        + getSpecialite() : VARCHAR2
+        + getPlansRepas() : VARCHAR2
+        + getNbConsultations() : NUMBER
+    }
+
+    class DroitsMedia {
+        + media_id : NUMBER
+        + diffuseur : VARCHAR2(150)
+        + competition_ref : REF Competition_t
+        + montant_contrat : NUMBER(12,2)
+        + date_debut : DATE
+        + date_fin : DATE
+        + exclusivite : NUMBER(1)
+        + plateformes : VARCHAR2(500)
+        + getMontantContrat() : NUMBER
+        + estExclusif() : NUMBER
+        + getPlateformes() : VARCHAR2
+    }
+
+    Sponsor "1" -- "N" Tenue : sponsorise
+    Équipementier "1" -- "N" Tenue : équipe
+    Club "1" -- "N" Tenue : porte
+    Match "1" -- "N" Billet : vend
+    Match "1" -- "N" Abonnement : inclut
+    Personne "1" -- "N" Abonnement : détient
+    Club "1" -- "N" Abonnement : propose
+    Match "1" -- "N" ServiceSecurite : déploie
+    Stade "1" -- "N" HospitaliteVIP : accueille
+    Club "1" -- "N" ServiceNutrition : équipe
+    Compétition "1" -- "N" DroitsMedia : cède
+}
+
+@enduml

@@ -1,0 +1,182 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome false
+skinparam packageStyle rectangle
+
+title Package 3 — Personnes & Métiers
+
+class Personne <<abstract>> {
+    + personne_id : NUMBER
+    + prenom : VARCHAR2(80)
+    + nom : VARCHAR2(80)
+    + date_naissance : DATE
+    + nationalite_ref : REF Pays_t
+    + fifa_id : VARCHAR2(50)
+    + licence_nationale : VARCHAR2(50)
+    + langues : VARCHAR2(500)
+    + telephone_urgence : VARCHAR2(20)
+    + nom_agent : VARCHAR2(100)
+    + telephone_agent : VARCHAR2(20)
+    + salaire_annuel : NUMBER(10,2)
+    + numero_passeport : VARCHAR2(20)
+    + statut_visa : VARCHAR2(50)
+    + certificat_medical : NUMBER(1)
+    + groupe_sanguin : VARCHAR2(5)
+    + est_capitaine : NUMBER(1)
+    + getDescriptionRole() : VARCHAR2
+    + calculerAge() : NUMBER
+    + compareExperience(p_other : Personne) : INTEGER
+}
+
+class Joueur {
+    + maillot_club : NUMBER(2)
+    + maillot_selection : NUMBER(2)
+    + taille : NUMBER(5,2)
+    + poids : NUMBER(5,2)
+    + pied_prefere : VARCHAR2(10)
+    + club_employeur_ref : REF Club_t
+    + selection_nationale_ref : REF EquipeNationale_t
+    + date_fin_contrat : DATE
+    + clause_liberatoire : NUMBER(12,2)
+    + valeur_marchande : NUMBER(12,2)
+    + poste_principal_ref : REF Poste_t
+    + poste_secondaire_ref : REF Poste_t
+    + historique_blessures : VARCHAR2(1000)
+    + dernier_controle_medical : DATE
+    + buts_carriere : NUMBER
+    + passes_carriere : NUMBER
+    + jaunes_carriere : NUMBER
+    + rouges_carriere : NUMBER
+    + selections : NUMBER
+    + buts_selection : NUMBER
+    + droits_image : NUMBER(1)
+    + dernier_test_dopage : DATE
+    + resultat_dopage : VARCHAR2(50)
+    + getDescriptionRole() : VARCHAR2
+    + calculerIMC() : NUMBER
+    + getValeurMarchande() : NUMBER
+    + getStatutContrat() : VARCHAR2
+    + getRisqueBlessure() : VARCHAR2
+    + estBlesse() : NUMBER
+}
+
+class Entraineur {
+    + licence_entrainement : VARCHAR2(50)
+    + specialisation : VARCHAR2(80)
+    + niveau_licence : VARCHAR2(20)
+    + style_jeu : VARCHAR2(50)
+    + formation_preferee : VARCHAR2(20)
+    + date_fin_contrat : DATE
+    + clause_renvoi : NUMBER(12,2)
+    + clubs_precedents : VARCHAR2(500)
+    + trophees_gagnes : NUMBER
+    + matchs_geres : NUMBER
+    + victoires : NUMBER
+    + nuls : NUMBER
+    + defaites : NUMBER
+    + pourcentage_victoires : NUMBER(5,2)
+    + taille_staff : NUMBER
+    + conferences_presse : NUMBER
+    + getDescriptionRole() : VARCHAR2
+    + getFormationTactique() : VARCHAR2
+    + getPourcentageVictoires() : NUMBER
+    + getResumeCarriere() : VARCHAR2
+    + estRenvoie() : NUMBER
+    + selectionnerOnzeDepart() : VARCHAR2
+}
+
+class Arbitre {
+    + niveau_arbitre : VARCHAR2(50)
+    + annee_badge_fifa : NUMBER(4)
+    + categorie : VARCHAR2(30)
+    + badge_fifa : NUMBER(1)
+    + matchs_officier : NUMBER
+    + jaunes_donnes : NUMBER
+    + rouges_donnes : NUMBER
+    + penalty_accordes : NUMBER
+    + niveau_forme : VARCHAR2(20)
+    + age_retraite : NUMBER
+    + annees_experience : NUMBER
+    + var_certifie : NUMBER(1)
+    + assistant_certifie : NUMBER(1)
+    + matchs_saison : NUMBER
+    + getDescriptionRole() : VARCHAR2
+    + getNiveauArbitre() : VARCHAR2
+    + estTitulairesBadgeFIFA() : NUMBER
+    + getCartonsParMatch() : NUMBER
+    + peutOfficierInternational() : NUMBER
+    + estRetraite() : NUMBER
+}
+
+class AssistantArbitrage {
+    + role_assistant : VARCHAR2(50)
+    + categorie : VARCHAR2(30)
+    + badge_fifa : NUMBER(1)
+    + matchs_officier : NUMBER
+    + hors_jeu_signales : NUMBER
+    + niveau_forme : VARCHAR2(20)
+    + age_retraite : NUMBER
+    + annees_experience : NUMBER
+    + var_certifie : NUMBER(1)
+    + peut_etre_arbitre : NUMBER(1)
+    + matchs_saison : NUMBER
+    + getDescriptionRole() : VARCHAR2
+    + getHorsJeuParMatch() : NUMBER
+    + peutOfficierInternational() : NUMBER
+    + estRetraite() : NUMBER
+    + promouvoirVersArbitre() : VARCHAR2
+}
+
+class StaffMedical {
+    + staff_id : NUMBER
+    + nom : VARCHAR2(100)
+    + prenom : VARCHAR2(100)
+    + specialite : VARCHAR2(100)
+    + diplome : VARCHAR2(100)
+    + date_embauche : DATE
+    + salaire_mensuel : NUMBER(10,2)
+    + club_ref : REF Club_t
+    + diplome_sport_medecine : NUMBER(1)
+    + getSpecialite() : VARCHAR2
+    + getSalaireAnnuel() : NUMBER
+    + estDisponible() : NUMBER
+}
+
+class Recruteur {
+    + recruteur_id : NUMBER
+    + nom : VARCHAR2(100)
+    + prenom : VARCHAR2(100)
+    + zone_geographique : VARCHAR2(200)
+    + club_ref : REF Club_t
+    + date_embauche : DATE
+    + joueurs_recommandes : NUMBER
+    + taux_reussite : NUMBER(5,2)
+    + reseau_contacts : VARCHAR2(500)
+    + getZoneSpecialite() : VARCHAR2
+    + getTauxReussite() : NUMBER
+}
+
+class Dirigeant {
+    + dirigeant_id : NUMBER
+    + nom : VARCHAR2(100)
+    + prenom : VARCHAR2(100)
+    + fonction : VARCHAR2(100)
+    + club_ref : REF Club_t
+    + date_debut_mandat : DATE
+    + date_fin_mandat : DATE
+    + mode_designation : VARCHAR2(100)
+    + experience_annees : NUMBER
+    + getFonction() : VARCHAR2
+    + estMandatActif() : NUMBER
+    + getDureeMandat() : NUMBER
+}
+
+Personne <|-- Joueur
+Personne <|-- Entraineur
+Personne <|-- Arbitre
+Personne <|-- AssistantArbitrage
+Personne <|-- StaffMedical
+Personne <|-- Recruteur
+Personne <|-- Dirigeant
+
+@enduml

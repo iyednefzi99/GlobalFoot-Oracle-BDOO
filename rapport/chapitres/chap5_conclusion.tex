@@ -1,0 +1,44 @@
+\chapter{\bichap{CONCLUSION}{}}
+
+\section{\bicsec{SYNTHÈSE}{DU PROJET}}
+
+Ce projet m’a permis de concevoir et d’implémenter GlobalFoot, un modèle de données orienté objet pour la gestion du football professionnel sous Oracle SQL3. L’objectif était de représenter un domaine réel, assez riche et complexe, tout en mettant en pratique les concepts de la base de données objet relationnelle.
+
+Le football est un bon exemple pour ce type de modélisation car il regroupe beaucoup d’acteurs, de relations et de règles métier. Grâce à l’approche objet, il devient plus facile d’organiser les entités, de factoriser les attributs communs et de garder une structure cohérente.
+
+\section{\bicsec{RÉSULTATS}{OBTENUS}}
+
+Le travail réalisé a permis d’obtenir plusieurs résultats importants :
+
+\begin{itemize}
+    \item un modèle composé de 65 types objets organisés en 8 packages fonctionnels ;
+    \item 6 classes abstraites qui structurent l’héritage du système ;
+    \item des associations 1:N et N:M matérialisées par des classes dédiées ;
+    \item des références objet, des collections imbriquées, des méthodes PL/SQL et des triggers métier ;
+    \item des scripts SQL d’insertion, de mise à jour, de suppression et de vérification ;
+    \item des diagrammes UML PlantUML et un rapport LaTeX complet.
+\end{itemize}
+
+Ces éléments montrent que le modèle ne se limite pas à une simple représentation théorique. Il a aussi été pensé pour être implémenté, testé et exploité dans Oracle.
+
+\section{\bicsec{APPORTS}{DU PROJET}}
+
+Ce projet m’a aidé à mieux comprendre l’intérêt de la modélisation orientée objet dans un contexte de base de données. J’ai pu voir comment l’héritage, les références, les collections et les méthodes permettent de représenter un domaine métier de façon plus naturelle qu’avec un modèle uniquement relationnel.
+
+J’ai aussi pu travailler sur des aspects importants comme la cohérence des données, les règles métier, l’organisation des scripts SQL et la présentation du projet dans un rapport structuré.
+
+\section{\bicsec{PERSPECTIVES}{D'ÉVOLUTION}}
+
+Le modèle GlobalFoot peut encore être amélioré ou étendu. Par exemple, il serait possible d’ajouter :
+
+\begin{itemize}
+    \item une interface web ou mobile pour exploiter la base de données ;
+    \item l’intégration de données sportives en temps réel ;
+    \item un module d’analyse statistique plus avancé pour les joueurs et les équipes ;
+    \item un système de prédiction basé sur l’historique des matchs ;
+    \item une gestion plus détaillée des droits TV, du sponsoring et des revenus commerciaux.
+\end{itemize}
+
+\section{\bicsec{CONCLUSION}{GÉNÉRALE}}
+
+En conclusion, GlobalFoot constitue un modèle complet et cohérent pour la gestion du football professionnel. Il montre l’intérêt des bases de données objet relationnelles pour traiter un domaine riche, avec des relations complexes et des règles métier variées. Ce projet représente une bonne base qui peut être enrichie par la suite, aussi bien sur le plan technique que fonctionnel.

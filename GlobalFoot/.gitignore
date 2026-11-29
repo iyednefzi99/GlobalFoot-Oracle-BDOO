@@ -1,0 +1,52 @@
+# ============================================================================
+# .gitignore - Projet GlobalFoot (Oracle BDOO)
+# ============================================================================
+
+# Fichiers de compilation Oracle / SQL
+*.log
+*.aux
+*.bbl
+*.blg
+*.bcf
+*.out
+*.run.xml
+*.toc
+*.pdf
+
+# Fichiers IntelliJ IDEA
+*.iml
+.idea/
+*.iws
+*.ipr
+
+# Fichiers temporaires
+*.tmp
+*.temp
+~$*
+*.bak
+
+# Fichiers système
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Logs d'exécution
+*.log
+sqlnet.log
+ora*.log
+
+# Exports de diagrammes (à régénérer depuis les sources .puml)
+diagrams/exports/
+rapport/figures/*.png
+rapport/figures/*.svg
+rapport/figures/*.pdf
+
+# Données sensibles (ne pas versionner)
+*.wallet
+*.key
+*.pem
+config_*.sql
+
+# ============================================================================
+# Fin du .gitignore
+# ============================================================================

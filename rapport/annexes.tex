@@ -1,0 +1,24 @@
+\chapter{\bichap{ANNEXES}{}}
+
+\section{\bicsec{ORGANISATION}{DES SCRIPTS SQL}}
+
+Le dossier \texttt{scripts/} contient les fichiers nécessaires à la création et au test de la base GlobalFoot. Les scripts sont organisés pour être exécutés dans un ordre logique.
+
+\begin{itemize}
+    \item \texttt{01\_create\_user\_globalfoot.sql} : création de l’utilisateur Oracle et attribution des droits.
+    \item \texttt{02\_creation\_types\_tables\_contraintes\_ref.sql} : création des types objets, tables objets, contraintes et références.
+    \item \texttt{03\_createclass.sql} : implémentation des corps de types et des méthodes.
+    \item \texttt{04\_triggers.sql} : création des triggers d’intégrité métier.
+    \item \texttt{insert\_data/00\_run\_all\_insert.sql} : insertion des données de test.
+    \item \texttt{12\_insert\_update\_delete.sql} : tests de mise à jour et de suppression.
+    \item \texttt{00\_verify\_conformity.sql} : vérification de la conformité du projet.
+    \item \texttt{00\_run\_all.sql} : script principal qui exécute l’ensemble dans l’ordre.
+\end{itemize}
+
+\section{\bicsec{DIAGRAMMES}{UML}}
+
+Les diagrammes PlantUML se trouvent dans \texttt{diagrams/sources/}. On y retrouve un diagramme par package fonctionnel ainsi qu’un diagramme unifié du système complet. Les images exportées utilisées dans le rapport sont placées dans le dossier \texttt{figures/}.
+
+\section{\bicsec{RAPPORT}{ET LIVRABLES}}
+
+Le rapport LaTeX est composé du fichier principal \texttt{main.tex}, des fichiers de style et de préambule, des chapitres dans \texttt{chapitres/}, de la bibliographie et des annexes. L’objectif est de présenter de manière claire la démarche d’analyse, la conception, l’implémentation et les résultats du projet GlobalFoot.

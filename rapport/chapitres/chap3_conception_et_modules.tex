@@ -1,0 +1,493 @@
+\chapter[Conception détaillée et modélisation du système]{\bichap{CONCEPTION DÉTAILLÉE}{ET MODÉLISATION DU SYSTÈME}}
+
+Ce chapitre présente la manière dont j’ai conçu le modèle GlobalFoot. L’idée est de passer de l’analyse fonctionnelle à une vraie structure objet, prête à être implémentée sous Oracle. Je présente d’abord les principes de conception, puis le détail des modules fonctionnels, et enfin le diagramme unifié qui donne une vue globale du système.
+
+\section{\bicsec{PRINCIPES}{DE CONCEPTION}}
+
+\subsection{\bicsec{HIÉRARCHIE}{DE CLASSES}}
+
+Pour éviter de répéter les mêmes informations dans plusieurs classes, j’ai utilisé une hiérarchie de classes basée sur six classes abstraites. Ces classes sont déclarées avec \texttt{NOT INSTANTIABLE NOT FINAL} \cite{date2000foundation}. Elles ne sont pas instanciées directement, mais elles servent de base aux classes concrètes qui héritent de leurs attributs et de leurs méthodes.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Hiérarchie des 6 classes abstraites et méthodes polymorphes}
+\label{tab:hierarchy_modules}
+\begin{tabular}{|p{3.1cm}|p{5.5cm}|p{5.8cm}|}
+\hline
+\rowcolor{BrandLight} \textbf{Classe abstraite} & \textbf{Sous classes concrètes} & \textbf{Méthodes déclarées au niveau parent} \\
+\hline
+\texttt{EntiteGouvernance\_t} & \texttt{Confederation\_t}, \texttt{AssociationNationale\_t}, \texttt{Ligue\_t}, \texttt{CommissionDiscipline\_t}, \texttt{CommissionArbitrage\_t}, \texttt{OrganeAntidopage\_t}, \texttt{LigueContinentale\_t} & \texttt{getDetails()}, \texttt{getRoleGouvernance()} \\
+\hline
+\texttt{InstallationSportive\_t} & \texttt{Stade\_t}, \texttt{CentreEntrainement\_t}, \texttt{AcademieJeunesse\_t}, \texttt{SalleReeducation\_t}, \texttt{BoutiqueOfficielle\_t}, \texttt{MuseeClub\_t}, \texttt{ZoneVIP\_t} & \texttt{getDetails()}, \texttt{getTypeInstallation()}, \texttt{respecteStandardsInternationaux()} \\
+\hline
+\texttt{Personne\_t} & \texttt{Joueur\_t}, \texttt{Entraineur\_t}, \texttt{Arbitre\_t}, \texttt{AssistantArbitrage\_t}, \texttt{StaffMedical\_t}, \texttt{Recruteur\_t}, \texttt{Dirigeant\_t} & \texttt{getDescriptionRole()}, \texttt{calculerAge()}, \texttt{compareExperience()}, \texttt{getFullName()}, \texttt{getLangues()}, \texttt{estEligibleToPlay()}, \texttt{getAgentContact()}, \texttt{hasValidVisa()} \\
+\hline
+\texttt{Equipe\_t} & \texttt{Club\_t}, \texttt{EquipeNationale\_t} & \texttt{getCategorieEquipe()}, \texttt{getCouleurs()}, \texttt{getLigueActuelle()}, \texttt{getBudget()}, \texttt{estProfessionnel()}, \texttt{getAgeEquipe()}, \texttt{mettreAJourClassement()}, \texttt{getResumeEquipe()} \\
+\hline
+\texttt{Competition\_t} & \texttt{Championnat\_t}, \texttt{Coupe\_t} & \texttt{getRegles()}, \texttt{getEnteteCompetition()}, \texttt{getFormatCompetition()}, \texttt{getReglesPromotionRelégation()}, \texttt{getEquipesQualifiees()}, \texttt{getChampion()}, \texttt{getPrimeTotale()}, \texttt{estActive()}, \texttt{calculerClassement()}, \texttt{getTypeCompetition()} \\
+\hline
+\texttt{EvenementJeu\_t} & \texttt{But\_t}, \texttt{Carton\_t}, \texttt{Remplacement\_t}, \texttt{TirAuBut\_t} & \texttt{getResumeEvenement()}, \texttt{formatterHeureEvenement()}, \texttt{getCoordonnees()}, \texttt{getValeurXG()}, \texttt{estReviseVAR()}, \texttt{getZone()} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{\bicsec{RÉPARTITION}{DES CLASSES PAR PACKAGE}}
+
+Le modèle GlobalFoot est organisé en huit packages fonctionnels. Cette répartition permet de séparer les responsabilités du système et de rendre la conception plus lisible. Au total, on retrouve 65 types objets métier, auxquels s’ajoutent des collections imbriquées et des types de support.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Répartition des 65 types objets par package fonctionnel}
+\label{tab:package_repartition}
+\begin{tabular}{|c|p{4.1cm}|c|p{7.4cm}|}
+\hline
+\rowcolor{BrandLight} \textbf{Pkg} & \textbf{Nom du module} & \textbf{Nb} & \textbf{Classes incluses} \\
+\hline
+1 & Gouvernance et Institutions & 9 & \texttt{EntiteGouvernance\_t}, \texttt{Confederation\_t}, \texttt{AssociationNationale\_t}, \texttt{Ville\_t}, \texttt{Ligue\_t}, \texttt{CommissionDiscipline\_t}, \texttt{CommissionArbitrage\_t}, \texttt{OrganeAntidopage\_t}, \texttt{LigueContinentale\_t} \\
+\hline
+2 & Infrastructures et Équipements & 8 & \texttt{InstallationSportive\_t}, \texttt{Stade\_t}, \texttt{CentreEntrainement\_t}, \texttt{AcademieJeunesse\_t}, \texttt{SalleReeducation\_t}, \texttt{BoutiqueOfficielle\_t}, \texttt{MuseeClub\_t}, \texttt{ZoneVIP\_t} \\
+\hline
+3 & Personnes et Métiers & 8 & \texttt{Personne\_t}, \texttt{Joueur\_t}, \texttt{Entraineur\_t}, \texttt{Arbitre\_t}, \texttt{AssistantArbitrage\_t}, \texttt{StaffMedical\_t}, \texttt{Recruteur\_t}, \texttt{Dirigeant\_t} \\
+\hline
+4 & Équipes et Effectifs & 8 & \texttt{Equipe\_t}, \texttt{Club\_t}, \texttt{EquipeNationale\_t}, \texttt{Poste\_t}, \texttt{ContratJoueur\_t}, \texttt{Transfert\_t}, \texttt{Blessure\_t}, \texttt{EquipeReserve\_t} \\
+\hline
+5 & Compétitions et Matchs & 8 & \texttt{Competition\_t}, \texttt{Championnat\_t}, \texttt{Coupe\_t}, \texttt{TypeMatch\_t}, \texttt{Match\_t}, \texttt{MatchDetail\_t}, \texttt{StatistiquesMatch\_t}, \texttt{Classement\_t} \\
+\hline
+6 & Événements et Statistiques & 8 & \texttt{EvenementJeu\_t}, \texttt{But\_t}, \texttt{Carton\_t}, \texttt{Remplacement\_t}, \texttt{TirAuBut\_t}, \texttt{ArbitreVideo\_t}, \texttt{ActionTactique\_t}, \texttt{OccasionBut\_t} \\
+\hline
+7 & Paris Sportifs et Finance & 8 & \texttt{Bookmaker\_t}, \texttt{MarchePari\_t}, \texttt{CoteMatch\_t}, \texttt{PariCombine\_t}, \texttt{GrillePari\_t}, \texttt{HistoriqueCote\_t}, \texttt{LimiteMise\_t}, \texttt{Sponsor\_t} \\
+\hline
+8 & Billetterie et Administration & 8 & \texttt{Equipementier\_t}, \texttt{Tenue\_t}, \texttt{Billet\_t}, \texttt{Abonnement\_t}, \texttt{ServiceSecurite\_t}, \texttt{HospitaliteVIP\_t}, \texttt{ServiceNutrition\_t}, \texttt{DroitsMedia\_t} \\
+\hline
+\rowcolor{BrandLight} \multicolumn{2}{|l|}{\textbf{Total}} & \textbf{65} & \textbf{8 packages fonctionnels} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{\bicsec{ASSOCIATIONS}{1:N ET N:M}}
+
+Les relations entre les classes ne sont pas seulement représentées par des clés étrangères classiques. Dans ce modèle, certaines associations importantes sont matérialisées par des classes, avec des attributs \texttt{REF} et des contraintes \texttt{SCOPE FOR}.
+
+\subsubsection{Association 1:N : MatchDetail}
+La classe \texttt{MatchDetail\_t} représente une relation un à plusieurs entre \texttt{Match\_t} et \texttt{Equipe\_t}. Pour un même match, on peut avoir une feuille de match pour l’équipe à domicile et une autre pour l’équipe à l’extérieur.
+
+
+
+\subsubsection{Association N:M : CoteMatch}
+La classe \texttt{CoteMatch\_t} représente une association plusieurs à plusieurs entre \texttt{Match\_t}, \texttt{Bookmaker\_t} et \texttt{MarchePari\_t}. Un match peut avoir plusieurs cotes proposées par différents bookmakers, et chaque bookmaker peut proposer des cotes sur plusieurs matchs et marchés.
+
+
+
+\subsection{\bicsec{MÉTHODES}{ET POLYMORPHISME}}
+
+Les types objets du projet ne contiennent pas uniquement des attributs. Ils embarquent aussi des méthodes PL/SQL qui permettent de traiter directement la logique métier.
+
+\begin{itemize}
+    \item \textbf{Constructeurs :} ils permettent de créer des instances d’objets avec leurs attributs.
+    \item \textbf{Méthodes membres :} elles effectuent des calculs ou renvoient des informations utiles, comme l’âge d’une personne, la valeur d’un contrat, ou le résumé d’un match.
+    \item \textbf{Méthodes statiques :} elles servent à faire des vérifications ou des traitements qui ne dépendent pas d’une instance particulière.
+    \item \textbf{Méthode de comparaison (\gls{ORDER}) :} elle permet de comparer deux objets, par exemple selon l’expérience ou une valeur métier.
+    \item \textbf{Surcharge (\texttt{OVERRIDING}) :} certaines méthodes définies dans les classes abstraites sont redéfinies dans les sous classes pour adapter le comportement au type réel de l’objet.
+\end{itemize}
+
+\subsection{\bicsec{RÈGLES}{D'INTÉGRITÉ MÉTIER ET ENCAPSULATION}}
+
+Les contraintes déclaratives comme \texttt{PRIMARY KEY}, \texttt{UNIQUE}, \texttt{CHECK} et \texttt{SCOPE FOR} assurent une première couche de contrôle. En complément, les triggers PL/SQL permettent de vérifier des règles métier plus fines.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Synthèse des règles d'intégrité métier contrôlées par module}
+\label{tab:triggers_modules}
+\begin{tabular}{|p{3.4cm}|p{11.0cm}|}
+\hline
+\rowcolor{BrandLight} \textbf{Module} & \textbf{Principaux contrôles déclenchés par triggers} \\
+\hline
+1. Gouvernance & Validation des codes, contrôle des références, cohérence des dates et protection contre certaines suppressions. \\
+\hline
+2. Infrastructures & Contrôle des capacités, des types de pelouse, des références vers les villes et clubs, et unicité de certaines installations. \\
+\hline
+3. Personnes & Vérification de l’âge, des formats de documents, des numéros de maillot, des mandats et des informations physiques. \\
+\hline
+4. Équipes & Contrôle des budgets, des transferts, des contrats actifs, des blessures et des relations entre équipes et clubs. \\
+\hline
+5. Compétitions & Vérification de la cohérence des matchs, des équipes, des arbitres, des dates et des classements. \\
+\hline
+6. Événements & Contrôle des minutes, des types d’événements, des valeurs xG, des cartons, des remplacements et des décisions VAR. \\
+\hline
+7. Paris sportifs & Vérification des cotes, commissions, limites de mise, historiques et cohérence avant le coup d’envoi. \\
+\hline
+8. Billetterie & Contrôle des ventes de billets, abonnements, droits média, services de sécurité et disponibilités. \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{\bicsec{SPÉCIFICATION DÉTAILLÉE}{DES MODULES FONCTIONNELS}}
+
+Cette section présente les huit modules du modèle GlobalFoot. Pour chaque module, je décris d’abord son rôle fonctionnel, puis la structure des classes et attributs, et enfin le diagramme de classes correspondant.
+
+
+\subsection{\bicsec{MODULE 1 :}{GOUVERNANCE ET INSTITUTIONS}}
+
+\subsubsection{Spécification fonctionnelle et métier}
+Ce module représente la base administrative du football mondial. On y trouve les confédérations, les associations nationales, les villes, les ligues et les commissions spécialisées. Il permet de structurer la hiérarchie institutionnelle et de garder des liens cohérents entre les différentes entités.
+
+\subsubsection{Structure détaillée des classes et attributs}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Classes et attributs principaux du Package 1 (Gouvernance et Institutions)}
+\begin{tabular}{|p{3.1cm}|p{2.3cm}|p{5.5cm}|p{3.3cm}|}
+\hline
+\rowcolor{BrandLight} \textbf{Classe} & \textbf{Héritage} & \textbf{Attributs principaux} & \textbf{Méthodes clés} \\
+\hline
+\texttt{EntiteGouvernance\_t} & Abstraite & \texttt{entite\_id}, \texttt{nom}, \texttt{siege}, \texttt{annee\_fondation}, \texttt{president}, \texttt{site\_web}, \texttt{budget\_annuel}, \texttt{est\_actif} & \texttt{getDetails()}, \texttt{getRoleGouvernance()} \\
+\hline
+\texttt{Confederation\_t} & \texttt{EntiteGouvernance\_t} & \texttt{confed\_id}, \texttt{code\_abbr}, \texttt{region}, \texttt{annee\_fondation\_conf}, \texttt{ville\_siege}, \texttt{nb\_associations\_membres}, \texttt{competition\_phare}, \texttt{coefficient\_uefa} & \texttt{getDetails()}, \texttt{estAffilieeFIFA()}, \texttt{getNbAssociations()}, \texttt{getContinent()} \\
+\hline
+\texttt{AssociationNationale\_t} & \texttt{EntiteGouvernance\_t} & \texttt{assoc\_id}, \texttt{code\_fifa}, \texttt{pays}, \texttt{confederation\_ref}, \texttt{presidente}, \texttt{annee\_affiliation\_fifa}, \texttt{nb\_clubs\_affilies}, \texttt{stade\_national}, \texttt{classement\_fifa}, \texttt{budget\_federation} & \texttt{getDetails()}, \texttt{getClassementFIFA()}, \texttt{getNbClubs()}, \texttt{getNom()} \\
+\hline
+\texttt{Ville\_t} & Autonome & \texttt{ville\_id}, \texttt{nom}, \texttt{pays\_ref}, \texttt{code\_postal}, \texttt{population}, \texttt{fuseau\_horaire}, \texttt{est\_capitale}, \texttt{aeroport\_international} & \texttt{getNomComplet()}, \texttt{estGrandeVille()} \\
+\hline
+\texttt{Ligue\_t} & \texttt{EntiteGouvernance\_t} & \texttt{ligue\_id}, \texttt{code\_division}, \texttt{nom\_ligue}, \texttt{niveau}, \texttt{nb\_equipes}, \texttt{format\_competition}, \texttt{sponsor\_titre}, \texttt{droits\_tv\_valeur}, \texttt{saison\_active}, \texttt{association\_ref} & \texttt{getDetails()}, \texttt{getSystemePoints()}, \texttt{getEquipes()}, \texttt{estSaisonActive()} \\
+\hline
+\texttt{CommissionDiscipline\_t} & \texttt{EntiteGouvernance\_t} & \texttt{commission\_id}, \texttt{nb\_membres}, \texttt{types\_sanctions}, \texttt{frequence\_reunion}, \texttt{association\_ref} & \texttt{getDetails()}, \texttt{getSanctions()}, \texttt{estActive()}, \texttt{getNbMembres()} \\
+\hline
+\texttt{CommissionArbitrage\_t} & \texttt{EntiteGouvernance\_t} & \texttt{commission\_id}, \texttt{nb\_arbitres\_enregistres}, \texttt{niveaux\_arbitres}, \texttt{formation\_obligatoire}, \texttt{evaluation\_mensuelle}, \texttt{association\_ref} & \texttt{getDetails()}, \texttt{getNiveaux()}, \texttt{estActive()}, \texttt{getNbArbitres()} \\
+\hline
+\texttt{OrganeAntidopage\_t} & \texttt{EntiteGouvernance\_t} & \texttt{organe\_id}, \texttt{laboratoire\_partenaire}, \texttt{agrement\_ama}, \texttt{nb\_controles\_annee}, \texttt{substances\_interdites}, \texttt{association\_ref} & \texttt{getDetails()}, \texttt{getSubstancesInterdites()}, \texttt{getNbControles()}, \texttt{estAgreeAMA()} \\
+\hline
+\texttt{LigueContinentale\_t} & \texttt{EntiteGouvernance\_t} & \texttt{ligue\_id}, \texttt{nom\_ligue\_continentale}, \texttt{annee\_creation}, \texttt{nb\_equipes\_participantes}, \texttt{format\_competition\_cont}, \texttt{droits\_tv\_valeur\_cont}, \texttt{prime\_vainqueur}, \texttt{confederation\_ref} & \texttt{getDetails()}, \texttt{getFormat()}, \texttt{getPrimeVainqueur()}, \texttt{estActive()} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Diagramme de classes du Package}
+\begin{landscape}
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package1_governance}
+\end{center}
+\vspace*{\fill}
+\end{landscape}
+
+\subsection{\bicsec{MODULE 2 :}{INFRASTRUCTURES ET ÉQUIPEMENTS}}
+
+\subsubsection{Spécification fonctionnelle et métier}
+Ce module décrit les lieux et équipements utilisés dans le football professionnel. Il couvre les stades, les centres d’entraînement, les académies, les salles de rééducation, les boutiques, les musées et les zones VIP. Chaque installation est rattachée à une ville et peut être liée à un club.
+
+\subsubsection{Structure détaillée des classes et attributs}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Classes et attributs principaux du Package 2 (Infrastructures et Équipements)}
+\begin{tabular}{|p{3.1cm}|p{2.5cm}|p{5.3cm}|p{3.3cm}|}
+\hline
+\rowcolor{BrandLight} \textbf{Classe} & \textbf{Héritage} & \textbf{Attributs principaux} & \textbf{Méthodes clés} \\
+\hline
+\texttt{InstallationSportive\_t} & Abstraite & \texttt{installation\_id}, \texttt{nom}, \texttt{capacite}, \texttt{ville\_ref}, \texttt{adresse}, \texttt{date\_inauguration}, \texttt{proprietaire}, \texttt{categorie\_securite}, \texttt{eclairage\_lux}, \texttt{annee\_renovation}, \texttt{coordonnees\_gps} & \texttt{getDetails()}, \texttt{getTypeInstallation()}, \texttt{respecteStandardsInternationaux()} \\
+\hline
+\texttt{Stade\_t} & \texttt{InstallationSportive\_t} & \texttt{type\_pelouse}, \texttt{nom\_commercial}, \texttt{chauffage}, \texttt{positions\_media}, \texttt{loges\_vip}, \texttt{places\_hospitalite}, \texttt{places\_pmr}, \texttt{parking}, \texttt{musee\_club}, \texttt{boutique\_club}, \texttt{club\_domicile\_ref} & \texttt{getDetails()}, \texttt{getNomCommercial()}, \texttt{getCapaciteDisponible()}, \texttt{estPretPourTV()}, \texttt{getTypeInstallation()} \\
+\hline
+\texttt{CentreEntrainement\_t} & \texttt{InstallationSportive\_t} & \texttt{centre\_id}, \texttt{club\_ref}, \texttt{nb\_terrains}, \texttt{gymnase}, \texttt{piscine\_reeducation}, \texttt{salle\_reunion\_tactique}, \texttt{logement\_joueurs}, \texttt{directeur\_technique} & \texttt{getDetails()}, \texttt{getCapacite()}, \texttt{getNbTerrains()}, \texttt{estEquipeReserve()}, \texttt{getDirecteurTechnique()} \\
+\hline
+\texttt{AcademieJeunesse\_t} & \texttt{InstallationSportive\_t} & \texttt{academie\_id}, \texttt{club\_ref}, \texttt{capacite\_hebergement}, \texttt{label\_federation}, \texttt{directeur\_ref}, \texttt{nb\_joueurs\_formes}, \texttt{taux\_reussite} & \texttt{getDetails()}, \texttt{getCapacite()}, \texttt{estLabellise()}, \texttt{getNbJoueursFormes()}, \texttt{getTauxReussite()} \\
+\hline
+\texttt{SalleReeducation\_t} & \texttt{InstallationSportive\_t} & \texttt{salle\_id}, \texttt{club\_ref}, \texttt{equipements}, \texttt{capacite\_quotidienne}, \texttt{medecin\_responsable\_ref}, \texttt{specialites}, \texttt{est\_actif} & \texttt{getDetails()}, \texttt{getEquipements()}, \texttt{getCapaciteQuotidienne()}, \texttt{getMedecinResponsable()} \\
+\hline
+\texttt{BoutiqueOfficielle\_t} & \texttt{InstallationSportive\_t} & \texttt{boutique\_id}, \texttt{club\_ref}, \texttt{site\_web}, \texttt{date\_ouverture}, \texttt{ca\_annuel}, \texttt{nb\_employes}, \texttt{produits\_phares} & \texttt{getDetails()}, \texttt{getCAAnnuel()}, \texttt{getProduitsPhares()}, \texttt{estBoutiquePhysique()} \\
+\hline
+\texttt{MuseeClub\_t} & \texttt{InstallationSportive\_t} & \texttt{musee\_id}, \texttt{club\_ref}, \texttt{date\_ouverture}, \texttt{nb\_trophees\_exposes}, \texttt{capacite\_visiteurs}, \texttt{prix\_entree}, \texttt{visites\_annuelles} & \texttt{getDetails()}, \texttt{getNbTrophees()}, \texttt{getPrixEntree()}, \texttt{getVisitesAnnuelles()} \\
+\hline
+\texttt{ZoneVIP\_t} & \texttt{InstallationSportive\_t} & \texttt{zone\_id}, \texttt{stade\_ref}, \texttt{type\_zone}, \texttt{prix\_location\_match}, \texttt{services\_inclus}, \texttt{est\_disponible} & \texttt{getDetails()}, \texttt{getCapacite()}, \texttt{getPrixLocation()}, \texttt{getServicesInclus()}, \texttt{estDisponible()} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Diagramme de classes du Package}
+\begin{landscape}
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package2_infrastructures}
+\end{center}
+\vspace*{\fill}
+\end{landscape}
+
+\subsection{\bicsec{MODULE 3 :}{PERSONNES ET MÉTIERS}}
+
+\subsubsection{Spécification fonctionnelle et métier}
+Ce module regroupe les acteurs humains du système. La classe abstraite \texttt{Personne\_t} factorise les informations communes, puis les sous classes spécialisent les rôles : joueur, entraîneur, arbitre, assistant, staff médical, recruteur et dirigeant.
+
+\subsubsection{Structure détaillée des classes et attributs}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Classes et attributs principaux du Package 3 (Personnes et Métiers)}
+\begin{tabular}{|p{3.0cm}|p{2.0cm}|p{5.8cm}|p{3.4cm}|}
+\hline
+\rowcolor{BrandLight} \textbf{Classe} & \textbf{Héritage} & \textbf{Attributs principaux} & \textbf{Méthodes clés} \\
+\hline
+\texttt{Personne\_t} & Abstraite & \texttt{personne\_id}, \texttt{prenom}, \texttt{nom}, \texttt{date\_naissance}, \texttt{nationalite\_ref}, \texttt{fifa\_id}, \texttt{licence\_nationale}, \texttt{langues}, \texttt{telephone\_urgence}, \texttt{nom\_agent}, \texttt{telephone\_agent}, \texttt{salaire\_annuel}, \texttt{numero\_passeport}, \texttt{statut\_visa}, \texttt{certificat\_medical}, \texttt{groupe\_sanguin}, \texttt{est\_capitaine}, \texttt{jersey\_history} & \texttt{getDescriptionRole()}, \texttt{calculerAge()}, \texttt{compareExperience()}, \texttt{getFullName()}, \texttt{estEligibleToPlay()}, \texttt{hasValidVisa()} \\
+\hline
+\texttt{Joueur\_t} & \texttt{Personne\_t} & \texttt{maillot\_club}, \texttt{maillot\_selection}, \texttt{taille}, \texttt{poids}, \texttt{pied\_prefere}, \texttt{club\_employeur\_ref}, \texttt{selection\_nationale\_ref}, \texttt{date\_fin\_contrat}, \texttt{clause\_liberatoire}, \texttt{valeur\_marchande}, \texttt{poste\_principal\_ref}, \texttt{poste\_secondaire\_ref}, \texttt{historique\_blessures}, \texttt{buts\_carriere}, \texttt{passes\_carriere}, \texttt{selections}, \texttt{resultat\_dopage} & \texttt{getDescriptionRole()}, \texttt{calculerIMC()}, \texttt{getValeurMarchande()}, \texttt{getStatutContrat()}, \texttt{getRisqueBlessure()}, \texttt{estBlesse()} \\
+\hline
+\texttt{Entraineur\_t} & \texttt{Personne\_t} & \texttt{licence\_entrainement}, \texttt{specialisation}, \texttt{niveau\_licence}, \texttt{style\_jeu}, \texttt{formation\_preferee}, \texttt{date\_fin\_contrat}, \texttt{clause\_renvoi}, \texttt{trophees\_gagnes}, \texttt{matchs\_geres}, \texttt{victoires}, \texttt{nuls}, \texttt{defaites}, \texttt{pourcentage\_victoires}, \texttt{taille\_staff} & \texttt{getDescriptionRole()}, \texttt{getFormationTactique()}, \texttt{getPourcentageVictoires()}, \texttt{getResumeCarriere()}, \texttt{selectionnerOnzeDepart()} \\
+\hline
+\texttt{Arbitre\_t} & \texttt{Personne\_t} & \texttt{niveau\_arbitre}, \texttt{annee\_badge\_fifa}, \texttt{categorie}, \texttt{badge\_fifa}, \texttt{matchs\_officier}, \texttt{jaunes\_donnes}, \texttt{rouges\_donnes}, \texttt{penalty\_accordes}, \texttt{niveau\_forme}, \texttt{age\_retraite}, \texttt{annees\_experience}, \texttt{var\_certifie} & \texttt{getDescriptionRole()}, \texttt{getNiveauArbitre()}, \texttt{estTitulairesBadgeFIFA()}, \texttt{getCartonsParMatch()}, \texttt{peutOfficierInternational()}, \texttt{estRetraite()} \\
+\hline
+\texttt{AssistantArbitrage\_t} & \texttt{Personne\_t} & \texttt{role\_assistant}, \texttt{categorie}, \texttt{badge\_fifa}, \texttt{matchs\_officier}, \texttt{hors\_jeu\_signales}, \texttt{niveau\_forme}, \texttt{age\_retraite}, \texttt{annees\_experience}, \texttt{var\_certifie}, \texttt{peut\_etre\_arbitre} & \texttt{getDescriptionRole()}, \texttt{getHorsJeuParMatch()}, \texttt{peutOfficierInternational()}, \texttt{estRetraite()}, \texttt{promouvoirVersArbitre()} \\
+\hline
+\texttt{StaffMedical\_t} & \texttt{Personne\_t} & \texttt{specialite}, \texttt{diplome}, \texttt{date\_embauche}, \texttt{salaire\_mensuel}, \texttt{club\_ref}, \texttt{diplome\_sport\_medecine} & \texttt{getDescriptionRole()}, \texttt{getSpecialite()}, \texttt{getSalaireAnnuel()}, \texttt{estDisponible()} \\
+\hline
+\texttt{Recruteur\_t} & \texttt{Personne\_t} & \texttt{zone\_geographique}, \texttt{club\_ref}, \texttt{date\_embauche}, \texttt{joueurs\_recommandes}, \texttt{taux\_reussite}, \texttt{reseau\_contacts} & \texttt{getDescriptionRole()}, \texttt{getZoneSpecialite()}, \texttt{getTauxReussite()} \\
+\hline
+\texttt{Dirigeant\_t} & \texttt{Personne\_t} & \texttt{fonction}, \texttt{club\_ref}, \texttt{date\_debut\_mandat}, \texttt{date\_fin\_mandat}, \texttt{mode\_designation}, \texttt{experience\_annees} & \texttt{getDescriptionRole()}, \texttt{getFonction()}, \texttt{estMandatActif()}, \texttt{getDureeMandat()} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Diagramme de classes du Package}
+\begin{landscape}
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package3_personnes}
+\end{center}
+\vspace*{\fill}
+\end{landscape}
+
+\subsection{\bicsec{MODULE 4 :}{ÉQUIPES ET EFFECTIFS}}
+
+\subsubsection{ Spécification fonctionnelle et métier}
+Ce module gère les équipes et tout ce qui concerne leur effectif. On y retrouve les clubs, les sélections nationales, les postes, les contrats, les transferts, les blessures et les équipes réserves. Il permet de suivre la vie sportive et administrative d’une équipe.
+
+\subsubsection{ Structure détaillée des classes et attributs}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Classes et attributs principaux du Package 4 (Équipes et Effectifs)}
+\begin{tabular}{|p{3.0cm}|p{1.9cm}|p{5.9cm}|p{3.4cm}|}
+\hline
+\rowcolor{BrandLight} \textbf{Classe} & \textbf{Héritage} & \textbf{Attributs principaux} & \textbf{Méthodes clés} \\
+\hline
+\texttt{Equipe\_t} & Abstraite & \texttt{equipe\_id}, \texttt{nom}, \texttt{nom\_court}, \texttt{pays\_ref}, \texttt{annee\_fondation}, \texttt{couleurs}, \texttt{surnom}, \texttt{site\_web}, \texttt{budget}, \texttt{presidente}, \texttt{ligue\_ref}, \texttt{classement}, \texttt{logo\_url}, \texttt{est\_professionnel} & \texttt{getCategorieEquipe()}, \texttt{getAgeEquipe()}, \texttt{mettreAJourClassement()}, \texttt{getResumeEquipe()} \\
+\hline
+\texttt{Club\_t} & \texttt{Equipe\_t} & \texttt{stade\_domicile\_ref}, \texttt{division\_actuelle}, \texttt{classement\_club}, \texttt{centre\_formation}, \texttt{directeur\_academie}, \texttt{valeur\_droits\_tv}, \texttt{nb\_supporters}, \texttt{a\_equipe\_feminine}, \texttt{a\_equipe\_reserve}, \texttt{date\_creation\_officielle} & \texttt{getCategorieEquipe()}, \texttt{getDivisionActuelle()}, \texttt{getBudgetClub()}, \texttt{getNbSupporters()}, \texttt{aCentreFormation()} \\
+\hline
+\texttt{EquipeNationale\_t} & \texttt{Equipe\_t} & \texttt{code\_fifa}, \texttt{classement\_fifa}, \texttt{confederation\_ref}, \texttt{entraineur\_ref}, \texttt{titres\_coupe\_monde}, \texttt{titres\_continentaux}, \texttt{stade\_domicile\_ref}, \texttt{hymne\_national}, \texttt{equipementier}, \texttt{effectif\_joueurs} & \texttt{getCategorieEquipe()}, \texttt{getConfederation()}, \texttt{getEntraineur()}, \texttt{getTitresMajeurs()}, \texttt{estQualifieCDM()}, \texttt{appelerJoueurs()} \\
+\hline
+\texttt{Poste\_t} & Autonome & \texttt{poste\_id}, \texttt{code}, \texttt{libelle}, \texttt{zone}, \texttt{numero\_traditionnel}, \texttt{role\_specialise}, \texttt{est\_obligatoire}, \texttt{niveau\_responsabilite} & \texttt{getInfosPoste()}, \texttt{getZone()}, \texttt{estPosteDefensif()}, \texttt{estPosteOffensif()} \\
+\hline
+\texttt{ContratJoueur\_t} & Autonome & \texttt{contrat\_id}, \texttt{joueur\_ref}, \texttt{club\_ref}, \texttt{date\_debut}, \texttt{date\_fin}, \texttt{salaire\_annuel\_brut}, \texttt{prime\_signature}, \texttt{clause\_liberatoire}, \texttt{clause\_non\_concurrence}, \texttt{option\_renouvellement}, \texttt{est\_actif} & \texttt{getSalaireMensuel()}, \texttt{estContratActif()}, \texttt{getMontantClause()} \\
+\hline
+\texttt{Transfert\_t} & Autonome & \texttt{transfert\_id}, \texttt{joueur\_ref}, \texttt{club\_origine\_ref}, \texttt{club\_destination\_ref}, \texttt{date\_transfert}, \texttt{indemnite\_transfert}, \texttt{bonus\_performance}, \texttt{pourcentage\_revente\_future}, \texttt{statut}, \texttt{fenetre\_mercato} & \texttt{getIndemniteTotale()}, \texttt{estTransfertTermine()}, \texttt{getPourcentageSellOn()} \\
+\hline
+\texttt{Blessure\_t} & Autonome & \texttt{blessure\_id}, \texttt{joueur\_ref}, \texttt{type\_blessure}, \texttt{gravite}, \texttt{date\_blessure}, \texttt{date\_retour\_prevue}, \texttt{matchs\_manques}, \texttt{diagnostic}, \texttt{traitement}, \texttt{medecin\_ref} & \texttt{getTypeBlessure()}, \texttt{estGrave()}, \texttt{getJoursIndisponibilite()} \\
+\hline
+\texttt{EquipeReserve\_t} & Autonome & \texttt{equipe\_reserve\_id}, \texttt{club\_ref}, \texttt{categorie\_age}, \texttt{competition\_ref}, \texttt{entraineur\_ref}, \texttt{lieu\_entrainement}, \texttt{joueurs\_promovables} & \texttt{getCategorie()}, \texttt{estEnCompetition()}, \texttt{getJoueursPromovables()} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{ Diagramme de classes du Package}
+\begin{landscape}
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package4_equipes}
+\end{center}
+\vspace*{\fill}
+\end{landscape}
+
+\subsection{\bicsec{MODULE 5 :}{COMPÉTITIONS ET MATCHS}}
+
+\subsubsection{ Spécification fonctionnelle et métier}
+Ce module s’occupe de l’organisation sportive. Il couvre les compétitions, les matchs, les feuilles de match, les statistiques et les classements. Il fait le lien entre les équipes, les arbitres, les stades et les résultats obtenus sur le terrain.
+
+\subsubsection{ Structure détaillée des classes et attributs}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Classes et attributs principaux du Package 5 (Compétitions et Matchs)}
+\begin{tabular}{|p{3.0cm}|p{2.0cm}|p{5.8cm}|p{3.4cm}|}
+\hline
+\rowcolor{BrandLight} \textbf{Classe} & \textbf{Héritage} & \textbf{Attributs principaux} & \textbf{Méthodes clés} \\
+\hline
+\texttt{Competition\_t} & Abstraite & \texttt{competition\_id}, \texttt{nom}, \texttt{saison}, \texttt{format\_type}, \texttt{categorie\_genre}, \texttt{confederation\_ref}, \texttt{federation\_nationale\_ref}, \texttt{nb\_equipes}, \texttt{places\_promotion}, \texttt{places\_relégation}, \texttt{droits\_tv}, \texttt{prime\_argent}, \texttt{champion\_saison\_ref}, \texttt{est\_active}, \texttt{date\_debut}, \texttt{date\_fin} & \texttt{getRegles()}, \texttt{getEnteteCompetition()}, \texttt{getTypeCompetition()}, \texttt{calculerClassement()} \\
+\hline
+\texttt{Championnat\_t} & \texttt{Competition\_t} & \texttt{code\_division}, \texttt{niveau}, \texttt{pts\_victoire}, \texttt{pts\_nul}, \texttt{pts\_defaite}, \texttt{playoffs\_actives}, \texttt{nb\_equipes\_playoffs}, \texttt{limite\_jouers\_etrangers}, \texttt{replacements\_autorises}, dates des mercatos été et hiver & \texttt{getRegles()}, \texttt{getSystemePoints()}, \texttt{getEquipesPromues()}, \texttt{estFenetreMercatoOuverte()}, \texttt{getTypeCompetition()} \\
+\hline
+\texttt{Coupe\_t} & \texttt{Competition\_t} & \texttt{deux\_manches}, \texttt{prolongation\_actives}, \texttt{regle\_but\_exterieur}, \texttt{tirs\_au\_but\_actives}, \texttt{replay\_match}, \texttt{nb\_tours}, \texttt{lieu\_finale\_ref}, \texttt{nom\_trophée}, \texttt{champion\_defendant\_ref}, \texttt{date\_finale}, \texttt{match\_3e\_place} & \texttt{getRegles()}, \texttt{getFormatCoupe()}, \texttt{getLieuFinale()}, \texttt{estReplayAutorise()}, \texttt{getTypeCompetition()} \\
+\hline
+\texttt{TypeMatch\_t} & Autonome & \texttt{type\_id}, \texttt{libelle}, \texttt{attribution\_points}, \texttt{coefficient\_uefa}, \texttt{diffusion\_televisee} & \texttt{getLibelle()}, \texttt{estCompetitionOfficielle()} \\
+\hline
+\texttt{Match\_t} & Autonome & \texttt{match\_id}, \texttt{date\_match}, \texttt{heure\_coup\_envoi}, \texttt{statut}, \texttt{buts\_domicile}, \texttt{buts\_exterieur}, scores mi temps et prolongation, \texttt{affluence}, \texttt{conditions\_meteo}, \texttt{chaine\_diffusion}, références compétition, stade, arbitres et équipes & \texttt{getTotalGoals()}, \texttt{getWinnerTeamId()}, \texttt{setMatchFinished()}, \texttt{getHalftimeScore()}, \texttt{isMatchPostponed()} \\
+\hline
+\texttt{MatchDetail\_t} & Autonome & \texttt{detail\_id}, \texttt{match\_ref}, \texttt{equipe\_ref}, \texttt{role\_cote}, \texttt{buts\_marques}, \texttt{penalty\_marques}, \texttt{capitaine\_ref}, \texttt{gardien\_ref}, \texttt{assistant\_arbitre\_1\_ref}, \texttt{assistant\_arbitre\_2\_ref}, \texttt{homme\_du\_match\_ref}, cartons & \texttt{getPerformanceSummary()} \\
+\hline
+\texttt{StatistiquesMatch\_t} & Autonome & \texttt{stat\_id}, \texttt{match\_ref}, \texttt{equipe\_ref}, \texttt{possession\_pct}, \texttt{tirs\_totaux}, \texttt{tirs\_cadres}, \texttt{corners}, \texttt{fautes\_commises}, \texttt{hors\_jeu}, \texttt{passes\_completes}, \texttt{pass\_accuracy}, \texttt{tackles\_won}, \texttt{clearances}, \texttt{saves} & \texttt{getEfficiencyRating()}, \texttt{getDominanceIndex()}, \texttt{getDisciplineScore()}, \texttt{getDefensiveActions()} \\
+\hline
+\texttt{Classement\_t} & Autonome & \texttt{classement\_id}, \texttt{competition\_ref}, \texttt{equipe\_ref}, \texttt{matchs\_joues}, \texttt{victoires}, \texttt{nuls}, \texttt{defaites}, \texttt{buts\_pour}, \texttt{buts\_contre}, \texttt{points}, \texttt{difference\_buts}, \texttt{forme\_5\_derniers}, \texttt{position}, \texttt{points\_per\_game}, \texttt{clean\_sheets} & \texttt{getRulesSummary()}, \texttt{getWinRate()}, \texttt{getGoalAverage()}, \texttt{isEuropeanQualified()}, \texttt{isRelegationZone()} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{ Diagramme de classes du Package}
+\begin{landscape}
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package5_competitions}
+\end{center}
+\vspace*{\fill}
+\end{landscape}
+
+\subsection{\bicsec{MODULE 6 :}{ÉVÉNEMENTS ET STATISTIQUES}}
+
+\subsubsection{ Spécification fonctionnelle et métier}
+Ce module permet d’enregistrer tout ce qui se passe pendant un match. La classe abstraite \texttt{EvenementJeu\_t} regroupe les informations communes aux buts, cartons, remplacements et tirs au but. On retrouve aussi les actions tactiques, les occasions de but et les informations liées à l’arbitrage vidéo.
+
+\subsubsection{ Structure détaillée des classes et attributs}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Classes et attributs principaux du Package 6 (Événements et Statistiques)}
+\begin{tabular}{|p{3.0cm}|p{2.0cm}|p{5.8cm}|p{3.4cm}|}
+\hline
+\rowcolor{BrandLight} \textbf{Classe} & \textbf{Héritage} & \textbf{Attributs principaux} & \textbf{Méthodes clés} \\
+\hline
+\texttt{EvenementJeu\_t} & Abstraite & \texttt{evenement\_id}, \texttt{minute}, \texttt{mi\_temps}, \texttt{coord\_x}, \texttt{coord\_y}, \texttt{xg}, \texttt{type\_passe}, \texttt{partie\_corps}, \texttt{duel\_gagne}, \texttt{pression\_appliquee}, \texttt{est\_decisif}, \texttt{statut\_revue\_video}, \texttt{check\_var}, \texttt{match\_ref}, \texttt{equipe\_ref}, \texttt{joueur\_ref} & \texttt{getResumeEvenement()}, \texttt{formatterHeureEvenement()}, \texttt{getCoordonnees()}, \texttt{getValeurXG()}, \texttt{estReviseVAR()}, \texttt{getZone()} \\
+\hline
+\texttt{But\_t} & \texttt{EvenementJeu\_t} & \texttt{type\_but}, \texttt{description\_but}, \texttt{distance\_tir}, \texttt{precision\_tir}, \texttt{xg\_but}, \texttt{partie\_corps\_but}, \texttt{type\_passe\_decisive}, \texttt{momentum\_but}, \texttt{type\_celebration}, \texttt{raison\_annulation}, \texttt{hors\_jeu}, \texttt{technologie\_ligne\_but}, \texttt{passeur\_ref} & \texttt{getResumeEvenement()}, \texttt{getQualiteTir()}, \texttt{estButRefuse()}, \texttt{getTypeCelebration()}, \texttt{etaitHorsJeu()} \\
+\hline
+\texttt{Carton\_t} & \texttt{EvenementJeu\_t} & \texttt{expulsion}, \texttt{type\_carte}, \texttt{cartes\_precedentes}, \texttt{jaunes\_accumulees}, \texttt{matchs\_suspension}, \texttt{temps\_decision\_arbitre}, \texttt{appel\_possible}, \texttt{resultat\_appel}, \texttt{points\_discipline}, \texttt{debut\_suspension}, \texttt{fin\_suspension} & \texttt{getResumeEvenement()}, \texttt{getPointsReservation()}, \texttt{estSuspendu()}, \texttt{peutFaireAppel()}, \texttt{getPeriodeSuspension()} \\
+\hline
+\texttt{Remplacement\_t} & \texttt{EvenementJeu\_t} & \texttt{flag\_entree\_sortie}, \texttt{joueur\_entrant\_ref}, \texttt{joueur\_sortant\_ref}, \texttt{type\_substitution}, \texttt{raison\_tactique}, \texttt{type\_blessure}, \texttt{gravite\_blessure}, \texttt{date\_retour\_prevue}, \texttt{staff\_medical\_notifie}, \texttt{ordre\_substitution} & \texttt{getResumeEvenement()}, \texttt{estTactical()}, \texttt{estInjury()}, \texttt{getInjurySeverity()}, \texttt{getExpectedReturnDate()} \\
+\hline
+\texttt{TirAuBut\_t} & \texttt{EvenementJeu\_t} & \texttt{numero\_tir}, \texttt{est\_marque}, \texttt{round\_shootout}, \texttt{cote\_equipe}, \texttt{gardien\_ref}, \texttt{cote\_gardien}, \texttt{placement\_ballon}, \texttt{puissance\_tir}, \texttt{precision\_tir}, \texttt{niveau\_pression}, \texttt{phase\_shootout} & \texttt{getResumeEvenement()}, \texttt{getQualiteTir()}, \texttt{estDecisiveKick()}, \texttt{getPressureLevel()}, \texttt{getShootoutPhase()} \\
+\hline
+\texttt{ArbitreVideo\_t} & Autonome & \texttt{arbitre\_video\_id}, \texttt{arbitre\_ref}, \texttt{date\_certification\_var}, \texttt{matchs\_variables}, \texttt{matchs\_avars}, \texttt{club\_origine} & \texttt{getNiveauCertification()}, \texttt{estCertifieVAR()}, \texttt{getExperienceVAR()} \\
+\hline
+\texttt{ActionTactique\_t} & Autonome & \texttt{action\_id}, \texttt{match\_ref}, \texttt{equipe\_ref}, \texttt{type\_action}, \texttt{minute}, \texttt{duree}, \texttt{zone\_terrain}, \texttt{resultat}, \texttt{joueurs\_impliques} & \texttt{getTypeAction()}, \texttt{getDuree()}, \texttt{getResultat()} \\
+\hline
+\texttt{OccasionBut\_t} & Autonome & \texttt{occasion\_id}, \texttt{match\_ref}, \texttt{equipe\_ref}, \texttt{joueur\_ref}, \texttt{minute}, \texttt{xg}, \texttt{type\_occasion}, \texttt{resultat}, \texttt{passeur\_ref} & \texttt{getXGValue()}, \texttt{getResultatOccasion()}, \texttt{estOccasionNette()} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{ Diagramme de classes du Package}
+\begin{landscape}
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package6_evenements}
+\end{center}
+\vspace*{\fill}
+\end{landscape}
+
+\subsection{\bicsec{MODULE 7 :}{PARIS SPORTIFS ET FINANCE}}
+
+\subsubsection{ Spécification fonctionnelle et métier}
+Ce module couvre la partie paris sportifs et certains aspects financiers liés aux partenaires. Il permet de gérer les bookmakers, les marchés, les cotes, l’historique des variations, les limites de mise, les paris combinés, les grilles et les sponsors.
+
+\subsubsection{ Structure détaillée des classes et attributs}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Classes et attributs principaux du Package 7 (Paris Sportifs et Finance)}
+\begin{tabular}{|p{3.0cm}|p{1.9cm}|p{5.9cm}|p{3.4cm}|}
+\hline
+\rowcolor{BrandLight} \textbf{Classe} & \textbf{Héritage} & \textbf{Attributs principaux} & \textbf{Méthodes clés} \\
+\hline
+\texttt{Bookmaker\_t} & Autonome & \texttt{bookmaker\_id}, \texttt{nom}, \texttt{code\_abbr}, \texttt{numero\_licence}, \texttt{date\_expiration\_licence}, \texttt{pays\_operation}, \texttt{mise\_min}, \texttt{mise\_max}, \texttt{delai\_paiement}, \texttt{taux\_commission}, \texttt{app\_mobile\_disponible}, \texttt{live\_betting\_disponible}, \texttt{note\_client}, \texttt{est\_actif} & \texttt{getBookmakerDetails()}, \texttt{getPayoutTime()}, \texttt{getCommissionAmount()}, \texttt{isLiveBettingAvailable()}, \texttt{canAcceptBet()} \\
+\hline
+\texttt{MarchePari\_t} & Autonome & \texttt{marche\_id}, \texttt{code}, \texttt{libelle}, \texttt{description}, \texttt{categorie}, \texttt{is\_live}, \texttt{min\_odd}, \texttt{max\_odd}, \texttt{settlement\_rule}, \texttt{void\_condition}, \texttt{max\_stake}, \texttt{is\_popular} & \texttt{getCategory()}, \texttt{isLiveMarket()}, \texttt{getSettlementRule()}, \texttt{canPlaceBet()} \\
+\hline
+\texttt{CoteMatch\_t} & Autonome & \texttt{cote\_id}, \texttt{match\_ref}, \texttt{bookmaker\_ref}, \texttt{marche\_ref}, \texttt{selection\_libelle}, \texttt{cote\_valeur}, \texttt{date\_maj}, \texttt{cote\_initiale}, \texttt{cote\_actuelle}, \texttt{cote\_cloture}, volumes pariés, \texttt{probabilite\_implicite}, \texttt{cote\_juste}, \texttt{marge\_bookmaker} & \texttt{calculateBookmakerMargin()}, \texttt{getImpliedProbability()}, \texttt{isValueBet()}, \texttt{getVolumeDistribution()}, \texttt{updateOdd()} \\
+\hline
+\texttt{PariCombine\_t} & Autonome & \texttt{pari\_id}, \texttt{joueur\_ref}, \texttt{date\_pari}, \texttt{mise}, \texttt{cote\_totale}, \texttt{gain\_potentiel}, \texttt{nb\_selections}, \texttt{statut}, \texttt{date\_resultat} & \texttt{getCoteTotale()}, \texttt{getGainPotentiel()}, \texttt{estGagnant()} \\
+\hline
+\texttt{GrillePari\_t} & Autonome & \texttt{grille\_id}, \texttt{nom\_grille}, \texttt{date\_grille}, \texttt{nb\_matchs}, \texttt{prix\_participation}, \texttt{cagnotte}, \texttt{nb\_gagnants}, \texttt{date\_resultat} & \texttt{getCagnotte()}, \texttt{getNbGagnants()}, \texttt{estGrilleTerminee()} \\
+\hline
+\texttt{HistoriqueCote\_t} & Autonome & \texttt{historique\_id}, \texttt{cote\_ref}, \texttt{valeur\_anterieure}, \texttt{valeur\_nouvelle}, \texttt{date\_changement}, \texttt{raison\_changement} & \texttt{getValeurNouvelle()}, \texttt{getDateChangement()}, \texttt{getRaison()} \\
+\hline
+\texttt{LimiteMise\_t} & Autonome & \texttt{limite\_id}, \texttt{bookmaker\_ref}, \texttt{marche\_ref}, \texttt{limite\_min}, \texttt{limite\_max}, \texttt{date\_application} & \texttt{getLimiteMin()}, \texttt{getLimiteMax()}, \texttt{estDansLimites()} \\
+\hline
+\texttt{Sponsor\_t} & Autonome & \texttt{sponsor\_id}, \texttt{nom}, \texttt{secteur\_activite}, \texttt{pays\_origine}, \texttt{budget\_annuel}, \texttt{date\_debut\_contrat}, \texttt{date\_fin\_contrat}, \texttt{type\_partenariat} & \texttt{getSecteur()}, \texttt{estPartenariatActif()}, \texttt{getDureeContrat()} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{ Diagramme de classes du Package}
+\begin{landscape}
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package7_paris_finance}
+\end{center}
+\vspace*{\fill}
+\end{landscape}
+
+\subsection{\bicsec{MODULE 8 :}{BILLETTERIE ET ADMINISTRATION}}
+
+\subsubsection{ Spécification fonctionnelle et métier}
+Ce dernier module regroupe les services liés à l’exploitation quotidienne des clubs et des matchs. Il concerne les équipementiers, les tenues, les billets, les abonnements, la sécurité, l’hospitalité VIP, la nutrition et les droits média.
+
+\subsubsection{ Structure détaillée des classes et attributs}
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Classes et attributs principaux du Package 8 (Billetterie et Administration)}
+\begin{tabular}{|p{3.0cm}|p{1.9cm}|p{5.9cm}|p{3.4cm}|}
+\hline
+\rowcolor{BrandLight} \textbf{Classe} & \textbf{Héritage} & \textbf{Attributs principaux} & \textbf{Méthodes clés} \\
+\hline
+\texttt{Equipementier\_t} & Autonome & \texttt{equipementier\_id}, \texttt{nom}, \texttt{pays\_origine}, \texttt{date\_debut\_contrat}, \texttt{date\_fin\_contrat}, \texttt{valeur\_contrat}, \texttt{fournit\_maillot}, \texttt{fournit\_entrainement}, \texttt{fournit\_voyage} & \texttt{getNomMarque()}, \texttt{estContratActif()}, \texttt{getValeurAnnuelle()} \\
+\hline
+\texttt{Tenue\_t} & Autonome & \texttt{tenue\_id}, \texttt{club\_ref}, \texttt{saison}, \texttt{type\_tenue}, \texttt{couleur\_principale}, \texttt{couleur\_secondaire}, \texttt{sponsor\_maillot\_ref}, \texttt{logo\_equipementier\_ref}, \texttt{prix\_vente\_public} & \texttt{getTypeTenue()}, \texttt{getPrixPublic()}, \texttt{estTenueDomicile()} \\
+\hline
+\texttt{Billet\_t} & Autonome & \texttt{billet\_id}, \texttt{match\_ref}, \texttt{categorie\_place}, \texttt{tribune}, \texttt{rang}, \texttt{numero\_place}, \texttt{prix}, \texttt{date\_achat}, \texttt{est\_vendu}, \texttt{nom\_acheteur} & \texttt{getPrix()}, \texttt{estDisponible()}, \texttt{getInfoPlace()} \\
+\hline
+\texttt{Abonnement\_t} & Autonome & \texttt{abonnement\_id}, \texttt{supporter\_ref}, \texttt{club\_ref}, \texttt{categorie}, \texttt{prix\_annuel}, \texttt{date\_debut}, \texttt{date\_fin}, \texttt{places\_attribuees} & \texttt{getPrixMensuel()}, \texttt{estActif()}, \texttt{getPlaces()} \\
+\hline
+\texttt{ServiceSecurite\_t} & Autonome & \texttt{securite\_id}, \texttt{nom\_prenom}, \texttt{qualification}, \texttt{match\_ref}, \texttt{zone\_responsabilite}, \texttt{heures\_travail} & \texttt{getQualification()}, \texttt{getHeuresMensuelles()} \\
+\hline
+\texttt{HospitaliteVIP\_t} & Autonome & \texttt{hospitalite\_id}, \texttt{nom}, \texttt{stade\_ref}, \texttt{capacite}, \texttt{type\_zone}, \texttt{prix\_location\_match}, \texttt{services\_inclus}, \texttt{est\_disponible} & \texttt{getCapacite()}, \texttt{getPrixLocation()}, \texttt{getServicesInclus()}, \texttt{estDisponible()} \\
+\hline
+\texttt{ServiceNutrition\_t} & Autonome & \texttt{nutrition\_id}, \texttt{nom\_nutritionniste}, \texttt{club\_ref}, \texttt{specialite}, \texttt{plans\_repas}, \texttt{suivi\_poids}, \texttt{supplements}, \texttt{consultations\_par\_semaine} & \texttt{getSpecialite()}, \texttt{getPlansRepas()}, \texttt{getNbConsultations()} \\
+\hline
+\texttt{DroitsMedia\_t} & Autonome & \texttt{media\_id}, \texttt{diffuseur}, \texttt{competition\_ref}, \texttt{montant\_contrat}, \texttt{date\_debut}, \texttt{date\_fin}, \texttt{exclusivite}, \texttt{plateformes} & \texttt{getMontantContrat()}, \texttt{estExclusif()}, \texttt{getPlateformes()} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{ Diagramme de classes du Package}
+\begin{landscape}
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package8_billetterie}
+\end{center}
+\vspace*{\fill}
+\end{landscape}
+
+\section{\bicsec{DIAGRAMME}{UNIFIÉ GLOBALFOOT}}
+
+Après avoir présenté les huit modules séparément, il est utile d’avoir une vue d’ensemble. Le diagramme unifié rassemble les 65 types objets, les collections, les hiérarchies d’héritage et les principales relations entre les packages. Il permet de mieux comprendre comment les différentes parties du système s’articulent entre elles.
+
+\begin{landscape}
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{project_globalfoot_complet}
+\end{center}
+\vspace*{\fill}
+\end{landscape}
+
+\section{\bicsec{CONCLUSION}{DU CHAPITRE}}
+
+Ce chapitre a présenté la conception détaillée du système GlobalFoot. Nous avons vu les principes de modélisation, la hiérarchie des classes, les associations, les méthodes, les règles métier, puis le détail de chaque module fonctionnel. Le diagramme unifié clôture cette partie en donnant une vision complète du modèle. Le chapitre suivant se concentre sur l’implémentation Oracle SQL3.

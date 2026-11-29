@@ -1,0 +1,168 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome false
+skinparam packageStyle rectangle
+
+title Package 6 — Événements & Statistiques
+
+package "Package 6 — Événements & Statistiques" {
+    class ÉvénementJeu <<abstract>> {
+        + evenement_id : NUMBER
+        + minute : NUMBER
+        + mi_temps : NUMBER
+        + coord_x : NUMBER(5,2)
+        + coord_y : NUMBER(5,2)
+        + xg : NUMBER(5,2)
+        + type_passe : VARCHAR2(50)
+        + partie_corps : VARCHAR2(30)
+        + duel_gagne : NUMBER(1)
+        + pression_appliquee : NUMBER(1)
+        + est_decisif : NUMBER(1)
+        + statut_revue_video : VARCHAR2(50)
+        + check_var : NUMBER(1)
+        + match_ref : REF Match_t
+        + equipe_ref : REF Équipe_t
+        + joueur_ref : REF Joueur_t
+        + getResumeEvenement() : VARCHAR2
+        + formatterHeureEvenement() : VARCHAR2
+        + getCoordonnees() : VARCHAR2
+        + getValeurXG() : NUMBER
+        + estReviseVAR() : NUMBER
+        + getZone() : VARCHAR2
+    }
+
+    class But {
+        + type_but : VARCHAR2(30)
+        + description_but : VARCHAR2(500)
+        + distance_tir : NUMBER(5,2)
+        + precision_tir : NUMBER(5,2)
+        + xg_but : NUMBER(5,2)
+        + partie_corps_but : VARCHAR2(30)
+        + type_passe_decisive : VARCHAR2(50)
+        + momentum_but : VARCHAR2(50)
+        + type_celebration : VARCHAR2(50)
+        + raison_annulation : VARCHAR2(200)
+        + hors_jeu : NUMBER(1)
+        + technologie_ligne_but : NUMBER(1)
+        + passeur_ref : REF Joueur_t
+        + getResumeEvenement() : VARCHAR2
+        + getQualiteTir() : NUMBER
+        + estButRefuse() : NUMBER
+        + getTypeCelebration() : VARCHAR2
+        + etaitHorsJeu() : NUMBER
+    }
+
+    class Carton {
+        + expulsion : NUMBER(1)
+        + type_carte : VARCHAR2(20)
+        + cartes_precedentes : NUMBER
+        + jaunes_accumulees : NUMBER
+        + matchs_suspension : NUMBER
+        + temps_decision_arbitre : NUMBER
+        + appel_possible : NUMBER(1)
+        + resultat_appel : VARCHAR2(50)
+        + points_discipline : NUMBER
+        + debut_suspension : DATE
+        + fin_suspension : DATE
+        + getResumeEvenement() : VARCHAR2
+        + getPointsReservation() : NUMBER
+        + getPointsTotal() : NUMBER
+        + estSuspendu() : NUMBER
+        + peutFaireAppel() : NUMBER
+        + getPeriodeSuspension() : VARCHAR2
+    }
+
+    class Remplacement {
+        + flag_entree_sortie : VARCHAR2(10)
+        + joueur_entrant_ref : REF Joueur_t
+        + joueur_sortant_ref : REF Joueur_t
+        + type_substitution : VARCHAR2(30)
+        + raison_tactique : VARCHAR2(200)
+        + type_blessure : VARCHAR2(50)
+        + gravite_blessure : VARCHAR2(50)
+        + date_retour_prevue : DATE
+        + staff_medical_notifie : NUMBER(1)
+        + duree_echauffement : NUMBER
+        + ordre_substitution : NUMBER
+        + getResumeEvenement() : VARCHAR2
+        + estTactical() : NUMBER
+        + estInjury() : NUMBER
+        + getInjurySeverity() : VARCHAR2
+        + getExpectedReturnDate() : DATE
+    }
+
+    class TirAuBut {
+        + numero_tir : NUMBER
+        + est_marque : NUMBER(1)
+        + round_shootout : NUMBER
+        + cote_equipe : VARCHAR2(10)
+        + gardien_ref : REF Joueur_t
+        + cote_gardien : VARCHAR2(10)
+        + placement_ballon : VARCHAR2(50)
+        + puissance_tir : NUMBER
+        + precision_tir : NUMBER
+        + niveau_pression : NUMBER
+        + etat_psychologique : VARCHAR2(50)
+        + resultat_tir_precedent : VARCHAR2(20)
+        + phase_shootout : VARCHAR2(30)
+        + getResumeEvenement() : VARCHAR2
+        + getQualiteTir() : NUMBER
+        + estDecisiveKick() : NUMBER
+        + getPressureLevel() : NUMBER
+        + getShootoutPhase() : VARCHAR2
+    }
+
+    class ArbitreVideo {
+        + arbitre_video_id : NUMBER
+        + arbitre_ref : REF Arbitre_t
+        + date_certification_var : DATE
+        + matchs_variables : NUMBER
+        + matchs_avars : NUMBER
+        + club_origine : VARCHAR2(100)
+        + getNiveauCertification() : VARCHAR2
+        + estCertifieVAR() : NUMBER
+        + getExperienceVAR() : NUMBER
+    }
+
+    class ActionTactique {
+        + action_id : NUMBER
+        + match_ref : REF Match_t
+        + equipe_ref : REF Équipe_t
+        + type_action : VARCHAR2(50)
+        + minute : NUMBER
+        + duree : NUMBER
+        + zone_terrain : VARCHAR2(30)
+        + resultat : VARCHAR2(50)
+        + joueurs_impliques : VARCHAR2(500)
+        + getTypeAction() : VARCHAR2
+        + getDuree() : NUMBER
+        + getResultat() : VARCHAR2
+    }
+
+    class OccasionBut {
+        + occasion_id : NUMBER
+        + match_ref : REF Match_t
+        + equipe_ref : REF Équipe_t
+        + joueur_ref : REF Joueur_t
+        + minute : NUMBER
+        + xg : NUMBER(5,2)
+        + type_occasion : VARCHAR2(50)
+        + resultat : VARCHAR2(50)
+        + passeur_ref : REF Joueur_t
+        + getXGValue() : NUMBER
+        + getResultatOccasion() : VARCHAR2
+        + estOccasionNette() : NUMBER
+    }
+
+    ÉvénementJeu <|-- But
+    ÉvénementJeu <|-- Carton
+    ÉvénementJeu <|-- Remplacement
+    ÉvénementJeu <|-- TirAuBut
+
+    Match "1" -- "N" ÉvénementJeu : génère
+    Match "1" -- "N" ActionTactique : enregistre
+    Match "1" -- "N" OccasionBut : produit
+    ArbitreVideo "1" -- "N" Match : révise
+}
+
+@enduml

@@ -1,0 +1,212 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome false
+skinparam packageStyle rectangle
+
+title Package 5 — Compétitions & Matchs
+
+class Competition <<abstract>> {
+    + competition_id : NUMBER
+    + nom : VARCHAR2(100)
+    + saison : VARCHAR2(20)
+    + format_type : VARCHAR2(50)
+    + categorie_genre : VARCHAR2(20)
+    + confederation_ref : REF Confédération_t
+    + federation_nationale_ref : REF Pays_t
+    + description_format : VARCHAR2(500)
+    + nb_equipes : NUMBER
+    + places_promotion : NUMBER
+    + places_relégation : NUMBER
+    + places_qualification_europe : NUMBER
+    + sponsor_titre : VARCHAR2(200)
+    + droits_tv : NUMBER(12,2)
+    + prime_argent : NUMBER(12,2)
+    + champion_saison_ref : REF Equipe_t
+    + vice_champion_saison_ref : REF Equipe_t
+    + est_active : NUMBER(1)
+    + date_debut : DATE
+    + date_fin : DATE
+    + getRegles() : VARCHAR2
+    + getEnteteCompetition() : VARCHAR2
+    + getFormatCompetition() : VARCHAR2
+    + getReglesPromotionRelégation() : VARCHAR2
+    + getEquipesQualifiees() : VARCHAR2
+    + getChampion() : VARCHAR2
+    + getPrimeTotale() : NUMBER
+    + estActive() : NUMBER
+    + calculerClassement() : VARCHAR2
+    + getTypeCompetition() : VARCHAR2
+}
+
+class Championnat {
+    + code_division : VARCHAR2(20)
+    + niveau : NUMBER
+    + pts_victoire : NUMBER
+    + pts_nul : NUMBER
+    + pts_defaite : NUMBER
+    + playoffs_actives : NUMBER(1)
+    + nb_equipes_playoffs : NUMBER
+    + limite_jouers_etrangers : NUMBER
+    + replacements_autorises : NUMBER
+    + fenetre_mercato_ete_debut : DATE
+    + fenetre_mercato_ete_fin : DATE
+    + fenetre_mercato_hiver_debut : DATE
+    + fenetre_mercato_hiver_fin : DATE
+    + getRegles() : VARCHAR2
+    + getSystemePoints() : VARCHAR2
+    + getEquipesPromues() : VARCHAR2
+    + getEquipesReléguees() : VARCHAR2
+    + getPlacesEurope() : VARCHAR2
+    + estFenetreMercatoOuverte() : NUMBER
+    + getClassement() : VARCHAR2
+    + getMeilleurButeur() : VARCHAR2
+    + getMeilleurPasseur() : VARCHAR2
+    + getTypeCompetition() : VARCHAR2
+}
+
+class Coupe {
+    + deux_manches : NUMBER(1)
+    + prolongation_actives : NUMBER(1)
+    + regle_but_exterieur : NUMBER(1)
+    + prolongation : NUMBER(1)
+    + tirs_au_but_actives : NUMBER(1)
+    + replay_match : NUMBER(1)
+    + place_europe : NUMBER(1)
+    + nb_tours : NUMBER
+    + lieu_finale_ref : REF Stade_t
+    + nom_trophée : VARCHAR2(200)
+    + champion_defendant_ref : REF Equipe_t
+    + date_finale : DATE
+    + match_3e_place : NUMBER(1)
+    + regle_score_cumule : NUMBER(1)
+    + getRegles() : VARCHAR2
+    + getFormatCoupe() : VARCHAR2
+    + estQualifieEurope() : NUMBER
+    + getNbTours() : NUMBER
+    + getLieuFinale() : VARCHAR2
+    + estReplayAutorise() : NUMBER
+    + getChampionDefendant() : VARCHAR2
+    + getScoreCumule() : NUMBER
+    + getTypeCompetition() : VARCHAR2
+}
+
+class TypeMatch {
+    + type_id : NUMBER
+    + libelle : VARCHAR2(100)
+    + attribution_points : NUMBER(1)
+    + coefficient_uefa : NUMBER(5,2)
+    + diffusion_televisee : NUMBER(1)
+    + getLibelle() : VARCHAR2
+    + estCompetitionOfficielle() : NUMBER
+}
+
+class Match {
+    + match_id : NUMBER
+    + date_match : TIMESTAMP
+    + heure_coup_envoi : TIMESTAMP
+    + statut : VARCHAR2(30)
+    + buts_domicile : NUMBER
+    + buts_exterieur : NUMBER
+    + score_mi_temps_domicile : NUMBER
+    + score_mi_temps_exterieur : NUMBER
+    + score_prolongation_domicile : NUMBER
+    + score_prolongation_exterieur : NUMBER
+    + affluence : NUMBER
+    + conditions_meteo : VARCHAR2(50)
+    + chaine_diffusion : VARCHAR2(100)
+    + competition_ref : REF Competition_t
+    + installation_ref : REF InstallationSportive_t
+    + arbitre_ref : REF Arbitre_t
+    + arbitre_var_ref : REF Arbitre_t
+    + quatrieme_officiel_ref : REF Arbitre_t
+    + delegue_match_ref : REF Personne_t
+    + type_match_ref : REF TypeMatch_t
+    + equipe_domicile_ref : REF Equipe_t
+    + equipe_exterieur_ref : REF Equipe_t
+    + getTotalButs() : NUMBER
+    + getIdGagnant() : NUMBER
+    + terminerMatch(p_home : NUMBER, p_away : NUMBER) : VARCHAR2
+    + getScoreMiTemps() : VARCHAR2
+    + estMatchReporte() : NUMBER
+}
+
+class MatchDetail {
+    + detail_id : NUMBER
+    + match_ref : REF Match_t
+    + equipe_ref : REF Equipe_t
+    + role_cote : VARCHAR2(20)
+    + buts_marques : NUMBER
+    + penalty_marques : NUMBER
+    + capitaine_ref : REF Joueur_t
+    + gardien_ref : REF Joueur_t
+    + assistant_arbitre_1_ref : REF AssistantArbitrage_t
+    + assistant_arbitre_2_ref : REF AssistantArbitrage_t
+    + homme_du_match_ref : REF Joueur_t
+    + cartons_jaunes : NUMBER
+    + cartons_rouges : NUMBER
+    + getResumePerformance() : VARCHAR2
+}
+
+class StatistiquesMatch {
+    + stat_id : NUMBER
+    + match_ref : REF Match_t
+    + equipe_ref : REF Equipe_t
+    + possession_pct : NUMBER(5,2)
+    + tirs_totaux : NUMBER
+    + tirs_cadres : NUMBER
+    + corners : NUMBER
+    + fautes_commises : NUMBER
+    + hors_jeu : NUMBER
+    + cartons_jaunes : NUMBER
+    + cartons_rouges : NUMBER
+    + fautes_subies : NUMBER
+    + passes_reussies : NUMBER
+    + precision_passes : NUMBER(5,2)
+    + dribbles_reussis : NUMBER
+    + tacles_gagnes : NUMBER
+    + degagements : NUMBER
+    + arrets : NUMBER
+    + penalty_concedes : NUMBER
+    + hors_jeu_pour : NUMBER
+    + getNoteEfficience() : NUMBER
+    + getIndexDominance() : NUMBER
+    + getScoreDiscipline() : NUMBER
+    + getActionsDefensives() : NUMBER
+}
+
+class Classement {
+    + classement_id : NUMBER
+    + competition_ref : REF Competition_t
+    + equipe_ref : REF Equipe_t
+    + matchs_joues : NUMBER
+    + victoires : NUMBER
+    + nuls : NUMBER
+    + defaites : NUMBER
+    + buts_pour : NUMBER
+    + buts_contre : NUMBER
+    + points : NUMBER
+    + difference_buts : NUMBER
+    + forme_5_derniers : VARCHAR2(20)
+    + position : NUMBER
+    + points_par_match : NUMBER(5,2)
+    + clean_sheets : NUMBER
+    + les_deux_equipes_marquent : NUMBER
+    + plus_de_2_5_buts : NUMBER
+    + methodologie : VARCHAR2(100)
+    + derniere_mise_a_jour : DATE
+    + getReglesResume() : VARCHAR2
+    + getTauxVictoire() : NUMBER
+    + getTendanceForme() : VARCHAR2
+    + getMoyenneButs() : NUMBER
+    + estQualifieEurope() : NUMBER
+    + estZoneRelégation() : NUMBER
+}
+
+Competition <|-- Championnat
+Competition <|-- Coupe
+
+Competition "1" -- "0..*" Match : genere
+Match "1" -- "1..2" MatchDetail : detalle
+Match "1" -- "0..*" StatistiquesMatch : statistiques
+
+@enduml

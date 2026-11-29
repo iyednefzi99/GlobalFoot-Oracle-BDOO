@@ -1,0 +1,25 @@
+# IDE
+.idea/
+
+# LaTeX build artifacts
+*.aux
+*.bcf
+*.bcf-SAVE-ERROR
+*-SAVE-ERROR
+*.blg
+*.bbl
+*.fdb_latexmk
+*.fls
+*.log
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.out
+
+# Temporary files
+texput.log
+
+# Leftover directory (locked during rename)
+GlobalFoot_Styled/

@@ -1,0 +1,158 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome false
+skinparam packageStyle rectangle
+
+title Package 7 — Paris Sportifs & Finance
+
+package "Package 7 — Paris Sportifs & Finance" {
+    class Bookmaker {
+        + bookmaker_id : NUMBER
+        + nom : VARCHAR2(100)
+        + code_abbr : VARCHAR2(15)
+        + numero_licence : VARCHAR2(50)
+        + date_expiration_licence : DATE
+        + pays_operation : VARCHAR2(100)
+        + mise_min : NUMBER(10,2)
+        + mise_max : NUMBER(12,2)
+        + delai_paiement : NUMBER
+        + taux_commission : NUMBER(5,2)
+        + methodes_paiement : VARCHAR2(200)
+        + app_mobile_disponible : NUMBER(1)
+        + live_betting_disponible : NUMBER(1)
+        + note_client : NUMBER(3,2)
+        + nb_reclamations : NUMBER
+        + est_actif : NUMBER(1)
+        + getBookmakerDetails() : VARCHAR2
+        + getPayoutTime() : NUMBER
+        + getCommissionAmount() : NUMBER
+        + isLiveBettingAvailable() : NUMBER
+        + getRating() : NUMBER
+        + canAcceptBet() : NUMBER
+    }
+
+    class MarchePari {
+        + marche_id : NUMBER
+        + code : VARCHAR2(20)
+        + libelle : VARCHAR2(100)
+        + description : VARCHAR2(500)
+        + categorie : VARCHAR2(50)
+        + is_live : NUMBER(1)
+        + min_odd : NUMBER(6,2)
+        + max_odd : NUMBER(6,2)
+        + settlement_rule : VARCHAR2(200)
+        + void_condition : VARCHAR2(200)
+        + max_stake : NUMBER(10,2)
+        + is_popular : NUMBER(1)
+        + derniere_mise_a_jour : TIMESTAMP
+        + getCategory() : VARCHAR2
+        + isLiveMarket() : NUMBER
+        + getSettlementRule() : VARCHAR2
+        + canPlaceBet() : NUMBER
+    }
+
+    class CoteMatch {
+        + cote_id : NUMBER
+        + match_ref : REF Match_t
+        + bookmaker_ref : REF Bookmaker_t
+        + marche_ref : REF MarchePari_t
+        + selection_libelle : VARCHAR2(100)
+        + cote_valeur : NUMBER(6,2)
+        + date_maj : TIMESTAMP
+        + type_marche : VARCHAR2(50)
+        + cote_initiale : NUMBER(6,2)
+        + cote_actuelle : NUMBER(6,2)
+        + cote_cloture : NUMBER(6,2)
+        + volume_parie_domicile : NUMBER(12,2)
+        + volume_parie_nul : NUMBER(12,2)
+        + volume_parie_exterieur : NUMBER(12,2)
+        + probabilite_implicite : NUMBER(6,4)
+        + cote_juste : NUMBER(6,2)
+        + marge_bookmaker : NUMBER(6,4)
+        + est_disponible : NUMBER(1)
+        + limite_mise : NUMBER(10,2)
+        + calculateBookmakerMargin() : NUMBER
+        + getImpliedProbability() : NUMBER
+        + isValueBet() : NUMBER
+        + getVolumeDistribution() : VARCHAR2
+        + updateOdd()
+    }
+
+    class PariCombine {
+        + pari_id : NUMBER
+        + joueur_ref : REF Personne_t
+        + date_pari : TIMESTAMP
+        + mise : NUMBER(10,2)
+        + cote_totale : NUMBER(10,2)
+        + gain_potentiel : NUMBER(12,2)
+        + nb_selections : NUMBER
+        + statut : VARCHAR2(30)
+        + date_resultat : DATE
+        + getCoteTotale() : NUMBER
+        + getGainPotentiel() : NUMBER
+        + estGagnant() : NUMBER
+    }
+
+    class GrillePari {
+        + grille_id : NUMBER
+        + nom_grille : VARCHAR2(100)
+        + date_grille : DATE
+        + nb_matchs : NUMBER
+        + prix_participation : NUMBER(6,2)
+        + cagnotte : NUMBER(12,2)
+        + nb_gagnants : NUMBER
+        + date_resultat : DATE
+        + getCagnotte() : NUMBER
+        + getNbGagnants() : NUMBER
+        + estGrilleTerminee() : NUMBER
+    }
+
+    class HistoriqueCote {
+        + historique_id : NUMBER
+        + cote_ref : REF CoteMatch_t
+        + valeur_anterieure : NUMBER(6,2)
+        + valeur_nouvelle : NUMBER(6,2)
+        + date_changement : TIMESTAMP
+        + raison_changement : VARCHAR2(200)
+        + getValeurNouvelle() : NUMBER
+        + getDateChangement() : TIMESTAMP
+        + getRaison() : VARCHAR2
+    }
+
+    class LimiteMise {
+        + limite_id : NUMBER
+        + bookmaker_ref : REF Bookmaker_t
+        + marche_ref : REF MarchePari_t
+        + limite_min : NUMBER(10,2)
+        + limite_max : NUMBER(12,2)
+        + date_application : DATE
+        + getLimiteMin() : NUMBER
+        + getLimiteMax() : NUMBER
+        + estDansLimites() : NUMBER
+    }
+
+    class Sponsor {
+        + sponsor_id : NUMBER
+        + nom : VARCHAR2(100)
+        + secteur_activite : VARCHAR2(100)
+        + pays_origine : VARCHAR2(100)
+        + budget_annuel : NUMBER(12,2)
+        + date_debut_contrat : DATE
+        + date_fin_contrat : DATE
+        + type_partenariat : VARCHAR2(50)
+        + getSecteur() : VARCHAR2
+        + estPartenariatActif() : NUMBER
+        + getDureeContrat() : NUMBER
+    }
+
+    Bookmaker "1" -- "N" CoteMatch : propose
+    MarchePari "1" -- "N" CoteMatch : définit
+    Match "1" -- "N" CoteMatch : alimente
+    CoteMatch "1" -- "N" HistoriqueCote : historise
+    Bookmaker "1" -- "N" LimiteMise : impose
+    MarchePari "1" -- "N" LimiteMise : impose
+    Personne "1" -- "N" PariCombine : place
+    PariCombine "1" -- "N" GrillePari : participe
+}
+
+@enduml

@@ -1,0 +1,168 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome false
+skinparam packageStyle rectangle
+
+title Package 4 — Équipes & Effectifs
+
+class Equipe <<abstract>> {
+    + equipe_id : NUMBER
+    + nom : VARCHAR2(100)
+    + nom_court : VARCHAR2(20)
+    + pays_ref : REF Pays_t
+    + annee_fondation : NUMBER(4)
+    + couleurs : VARCHAR2(100)
+    + surnom : VARCHAR2(100)
+    + site_web : VARCHAR2(200)
+    + budget : NUMBER(12,2)
+    + presidente : VARCHAR2(100)
+    + ligue_ref : REF Competition_t
+    + classement : NUMBER
+    + logo_url : VARCHAR2(500)
+    + est_professionnel : NUMBER(1)
+    + getCategorieEquipe() : VARCHAR2
+    + getCouleurs() : VARCHAR2
+    + getLigueActuelle() : VARCHAR2
+    + getBudget() : NUMBER
+    + estProfessionnel() : NUMBER
+    + getAgeEquipe() : NUMBER
+    + mettreAJourClassement() : VARCHAR2
+    + getResumeEquipe() : VARCHAR2
+}
+
+class Club {
+    + stade_domicile_ref : REF Stade_t
+    + division_actuelle : VARCHAR2(50)
+    + classement_club : NUMBER
+    + centre_formation : VARCHAR2(150)
+    + directeur_academie : VARCHAR2(100)
+    + valeur_droits_tv : NUMBER(12,2)
+    + nb_supporters : NUMBER
+    + a_equipe_feminine : NUMBER(1)
+    + a_equipe_reserve : NUMBER(1)
+    + date_creation_officielle : DATE
+    + getCategorieEquipe() : VARCHAR2
+    + getDivisionActuelle() : VARCHAR2
+    + getBudgetClub() : NUMBER
+    + getNbSupporters() : NUMBER
+    + aCentreFormation() : NUMBER
+    + mettreAJourClassementClub() : VARCHAR2
+    + getSponsors() : VARCHAR2
+}
+
+class EquipeNationale {
+    + code_fifa : VARCHAR2(10)
+    + classement_fifa : NUMBER
+    + confederation_ref : REF Confédération_t
+    + entraineur_ref : REF Entraineur_t
+    + titres_coupe_monde : NUMBER
+    + titres_continentaux : NUMBER
+    + participations_cdm : NUMBER
+    + participations_continentales : NUMBER
+    + stade_domicile_ref : REF Stade_t
+    + centre_entrainement : VARCHAR2(150)
+    + president_federation : VARCHAR2(100)
+    + site_federation : VARCHAR2(200)
+    + hymne_national : VARCHAR2(100)
+    + equipementier : VARCHAR2(100)
+    + effectif_joueurs : NUMBER
+    + derniere_maj_classement_fifa : DATE
+    + getCategorieEquipe() : VARCHAR2
+    + getConfederation() : VARCHAR2
+    + getEntraineur() : VARCHAR2
+    + getTitresMajeurs() : VARCHAR2
+    + getHistoireCDM() : VARCHAR2
+    + getHistoireContinentale() : VARCHAR2
+    + getEffectifJoueurs() : VARCHAR2
+    + estQualifieCDM() : NUMBER
+    + estQualifieContinent() : NUMBER
+    + mettreAJourClassementFIFA() : VARCHAR2
+    + appelerJoueurs() : VARCHAR2
+}
+
+class Poste {
+    + poste_id : NUMBER
+    + code : VARCHAR2(10)
+    + libelle : VARCHAR2(50)
+    + zone : VARCHAR2(20)
+    + numero_traditionnel : NUMBER
+    + role_specialise : VARCHAR2(50)
+    + est_obligatoire : NUMBER(1)
+    + niveau_responsabilite : NUMBER
+    + getInfosPoste() : VARCHAR2
+    + getZone() : VARCHAR2
+    + getNumeroTraditionnel() : NUMBER
+    + estPosteDefensif() : NUMBER
+    + estPosteOffensif() : NUMBER
+}
+
+class ContratJoueur {
+    + contrat_id : NUMBER
+    + joueur_ref : REF Joueur_t
+    + club_ref : REF Club_t
+    + date_debut : DATE
+    + date_fin : DATE
+    + salaire_annuel_brut : NUMBER(12,2)
+    + prime_signature : NUMBER(12,2)
+    + clause_liberatoire : NUMBER(12,2)
+    + clause_non_concurrence : NUMBER(1)
+    + option_renouvellement : NUMBER(1)
+    + est_actif : NUMBER(1)
+    + getSalaireMensuel() : NUMBER
+    + estContratActif() : NUMBER
+    + getMontantClause() : NUMBER
+}
+
+class Transfert {
+    + transfert_id : NUMBER
+    + joueur_ref : REF Joueur_t
+    + club_origine_ref : REF Club_t
+    + club_destination_ref : REF Club_t
+    + date_transfert : DATE
+    + indemnite_transfert : NUMBER(12,2)
+    + bonus_performance : NUMBER(12,2)
+    + pourcentage_revente_future : NUMBER(5,2)
+    + statut : VARCHAR2(30)
+    + fenetre_mercato : VARCHAR2(20)
+    + getIndemniteTotale() : NUMBER
+    + estTransfertTermine() : NUMBER
+    + getPourcentageSellOn() : NUMBER
+}
+
+class Blessure {
+    + blessure_id : NUMBER
+    + joueur_ref : REF Joueur_t
+    + type_blessure : VARCHAR2(100)
+    + gravite : VARCHAR2(30)
+    + date_blessure : DATE
+    + date_retour_prevue : DATE
+    + matchs_manques : NUMBER
+    + diagnostic : VARCHAR2(500)
+    + traitement : VARCHAR2(500)
+    + medecin_ref : REF StaffMedical_t
+    + getTypeBlessure() : VARCHAR2
+    + estGrave() : NUMBER
+    + getJoursIndisponibilite() : NUMBER
+}
+
+class EquipeReserve {
+    + equipe_reserve_id : NUMBER
+    + club_ref : REF Club_t
+    + categorie_age : VARCHAR2(50)
+    + competition_ref : REF Competition_t
+    + entraineur_ref : REF Entraineur_t
+    + lieu_entrainement : VARCHAR2(255)
+    + joueurs_promovables : NUMBER
+    + getCategorie() : VARCHAR2
+    + estEnCompetition() : NUMBER
+    + getJoueursPromovables() : NUMBER
+}
+
+Equipe <|-- Club
+Equipe <|-- EquipeNationale
+
+Club "1" -- "0..*" EquipeReserve : possede
+Club "1" -- "0..*" ContratJoueur : lie
+EquipeNationale "1" -- "0..*" ContratJoueur : lie
+
+@enduml

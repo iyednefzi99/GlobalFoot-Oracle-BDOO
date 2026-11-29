@@ -20,7 +20,6 @@ Réalisé dans le cadre du **Mastère Professionnel M1 MDLNT** (Développement L
 
 - Scripts SQL (canonique) : [`../sql/`](../sql/)
 - Diagrammes PlantUML (source) : [`../diagrams/sources/`](../diagrams/sources/)
-- Documentation : [`../docs/`](../docs/)
 
 ## 🚀 Déploiement rapide (Oracle)
 

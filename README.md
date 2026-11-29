@@ -35,7 +35,6 @@ Le modèle comprend **6 packages fonctionnels**, une **hiérarchie de classes po
 .
 ├── README.md
 ├── .gitignore
-├── docs/                  # Documentation et supports
 ├── diagrams/
 │   └── sources/           # Diagrammes PlantUML (.puml)
 ├── sql/                   # Scripts Oracle BDOO

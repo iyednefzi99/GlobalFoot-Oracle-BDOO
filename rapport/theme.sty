@@ -161,7 +161,7 @@
     numbersep=8pt,
     tabsize=2,
     captionpos=b,
-    inputencoding=utf8/latin1,
+    inputencoding=utf8,
     extendedchars=true,
     literate=
         {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1
@@ -176,6 +176,17 @@
         {Ô}{{\^O}}1 {Ö}{{\"O}}1
         {Ù}{{\`U}}1 {Û}{{\^U}}1 {Ü}{{\"U}}1
         {Ç}{{\c{C}}}1
+        {á}{{\'a}}1 {Á}{{\'A}}1 {ã}{{\~a}}1 {Ã}{{\~A}}1
+        {í}{{\'i}}1 {Í}{{\'I}}1 {ó}{{\'o}}1 {Ó}{{\'O}}1
+        {ú}{{\'u}}1 {Ú}{{\'U}}1 {ñ}{{\~n}}1 {Ñ}{{\~N}}1
+        {ß}{{\ss}}1 {°}{{\textdegree}}1
+        {×}{{\texttimes}}1
+        {ı}{{\i}}1 {ş}{{\c{s}}}1 {Ş}{{\c{S}}}1
+        {ń}{{\'n}}1 {Ń}{{\'N}}1
+        {Č}{{\v{C}}}1 {č}{{\v{c}}}1
+        {Ć}{{\'C}}1 {ć}{{\'c}}1
+        {—}{{---}}1 {–}{{--}}1
+        {✓}{{\checkmark}}1
         {'}{{'}}1 {`}{{\`{}}}1,
     morekeywords={%
         TYPE,OBJECT,UNDER,NOT,INSTANTIABLE,FINAL,OVERRIDING,MEMBER,STATIC,CONSTRUCTOR,FUNCTION,RETURN,SELF,AS,IS,BEGIN,END,CREATE,OR,REPLACE,BODY,MAP,ORDER,REF,SCOPE,FOR,STORE,AS,OF,NESTED,TABLE,VARRAY,TRIGGER,BEFORE,AFTER,INSTEAD,OF,INSERT,UPDATE,DELETE,ON,FOR,EACH,ROW,DECLARE,NEW,OLD,RAISE_APPLICATION_ERROR,VARCHAR2,NUMBER,DATE,CLOB,BLOB,BOOLEAN,INTEGER,SEQUENCE,NEXTVAL,CURSOR,LOOP,EXIT,WHEN,IF,ELSIF,THEN,ELSE,PROCEDURE,PACKAGE,EXECUTE,IMMEDIATE,COMMIT,ROLLBACK,GRANT,CONNECT,RESOURCE,DBA,IDENTIFIED,BY,DEFAULT,TABLESPACE,TEMPORARY,QUOTA,UNLIMITED,ALTER,USER,SESSION,CONTAINER,CURRENT,PDB,CASCADE,CONSTRAINT,PRIMARY,KEY,FOREIGN,REFERENCES,UNIQUE,CHECK,SCOPE,IS,WITH,OBJECT,IDENTIFIER,VIEW,INSTEAD,OF,PRAGMA,AUTONOMOUS_TRANSACTION,EXCEPTION,OTHERS,SQLERRM,DBMS_OUTPUT,PUT_LINE
@@ -187,6 +198,25 @@
 % ============================================================================
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.7em}
-\renewcommand{\baselinestretch}{1.0}
+\renewcommand{\baselinestretch}{1.15}
+
+% ---------------------------------------------------------------------------
+% Réduction des overfull/underfull hbox dans les tableaux
+% ---------------------------------------------------------------------------
+\setlength{\emergencystretch}{2em}
+\ExplSyntaxOn
+\cs_new_protected:Npn \gf_breakable_tt:n #1
+  {
+    \group_begin:
+    \ttfamily
+    \hyphenchar\font=`\_
+    \tl_set:Nn \l_tmpa_tl {#1}
+    \regex_replace_all:nnN { (\c{_}) } { \1 \c{allowbreak} } \l_tmpa_tl
+    \regex_replace_all:nnN { ([a-z])([A-Z]) } { \1 \c{allowbreak} \2 } \l_tmpa_tl
+    \tl_use:N \l_tmpa_tl
+    \group_end:
+  }
+\RenewDocumentCommand{\texttt}{m}{\gf_breakable_tt:n {#1}}
+\ExplSyntaxOff
 
 \endinput

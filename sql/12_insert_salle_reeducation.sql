@@ -1,4 +1,5 @@
 -- ============================================================================
+-- Réf. : Oracle Corp. (2023) Object-Relational Developer's Guide; Date (2004) Intro. to Database Systems; Booch et al. (2005) UML User Guide.
 -- SCRIPT : INSERT — Package 2 : Salle de Rééducation (Données réelles)
 -- Projet : GlobalFoot
 -- Dépendance : Requiert tab_ville (club_ref et medecin_responsable_ref liés ultérieurement)

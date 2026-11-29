@@ -1,4 +1,5 @@
 -- ============================================================================
+-- Réf. : Oracle Corp. (2023) Object-Relational Developer's Guide; Date (2004) Intro. to Database Systems; Booch et al. (2005) UML User Guide.
 -- SCRIPT : INSERT — Package 1 : Association Nationale (24 pays réels)
 -- Projet : GlobalFoot
 -- Sources : fifa.com (Member Associations & World Ranking 2026)

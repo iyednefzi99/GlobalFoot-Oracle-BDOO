@@ -103,110 +103,92 @@ Exemples de vues objet :
     \item \texttt{v\_match\_summary} (OF \texttt{Match\_t})
 \end{itemize}
 
-\begin{landscape}
-\thispagestyle{empty}
-\vspace*{\fill}
-\begin{center}
-\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{01_globalfoot_bdd_structure}
-\end{center}
-\vspace*{\fill}
-\end{landscape}
 
 \section{\bicsec{SCRIPTS}{SQL PRINCIPAUX}}
 
-Cette section pr?sente les scripts SQL du projet dans l'ordre d'ex?cution. Le code est affich? avec une mise en forme Oracle SQL pour faciliter la lecture. Les noms de fichiers ne sont pas utilis?s comme titres ; chaque script est identifi? par un intitul? significatif et accompagn? d'une courte description.
+Cette section présente les scripts SQL du projet dans l'ordre d'exécution. Le code est affiché avec une mise en forme Oracle SQL pour faciliter la lecture. Les noms de fichiers ne sont pas utilisés comme titres ; chaque script est identifié par un intitulé significatif et accompagné d'une courte description.
 
-\subsection{\bicsec{Run 1 :}{D?ploiement complet (ordre canonique)}}
-
-
-\subsubsection{\bicsec{Cr?ation de l'utilisateur et des privil?ges}{}}
-
-Initialise l'utilisateur GLOBALFOOT, ses droits et l'environnement de d?ploiement.
+\subsection{\bicsec{Run 1 :}{Déploiement complet (ordre canonique)}}
 
 
-\lstinputlisting[style=oraclesql, caption={Cr?ation de l'utilisateur et des privil?ges}, label={lst:r1_user}]{scripts/01_create_user_globalfoot.sql}
+\subsubsection{\bicsec{Création de l'utilisateur et des privilèges}{}}
+
+Initialise l'utilisateur GLOBALFOOT, ses droits et l'environnement de déploiement.
 
 
-
-\subsubsection{\bicsec{D?finition des types, tables, contraintes et r?f?rences}{}}
-
-Cr?e les types objets, collections, tables objets, contraintes et r?f?rences REF/SCOPE FOR.
-
-
-\lstinputlisting[style=oraclesql, firstline=1, lastline=80, caption={Types, tables, contraintes et r?f?rences (extrait)}, label={lst:r1_types}]{scripts/02_creation_types_tables_contraintes_ref.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (1376 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Création de l'utilisateur et des privilèges}, label={lst:r1_user}]{scripts/01_create_user_globalfoot.sql}
 
 
 
-\subsubsection{\bicsec{Impl?mentation des corps de types et m?thodes}{}}
+\subsubsection{\bicsec{Définition des types, tables, contraintes et références}{}}
 
-Impl?mente les m?thodes membres, statiques, constructeurs, MAP/ORDER et OVERRIDING.
+Crée les types objets, collections, tables objets, contraintes et références REF/SCOPE FOR.
 
-
-\lstinputlisting[style=oraclesql, firstline=1, lastline=80, caption={Corps de types et m?thodes (extrait)}, label={lst:r1_bodies}]{scripts/03_createclass.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (1977 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Types, tables, contraintes et références}, label={lst:r1_types}]{scripts/02_creation_types_tables_contraintes_ref.sql}
 
 
+\subsubsection{\bicsec{Implémentation des corps de types et méthodes}{}}
 
-\subsubsection{\bicsec{Mise en place des triggers d'int?grit? m?tier}{}}
-
-Regroupe les triggers PL/SQL de contr?le de coh?rence et de r?gles m?tier.
+Implémente les méthodes membres, statiques, constructeurs, MAP/ORDER et OVERRIDING.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=80, caption={Triggers d'int?grit? m?tier (extrait)}, label={lst:r1_triggers}]{scripts/04_triggers.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (1684 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Corps de types et méthodes}, label={lst:r1_bodies}]{scripts/03_createclass.sql}
 
 
 
-\subsubsection{\bicsec{Chargement des donn?es}{de r?f?rence et m?tier}}
 
-Les scripts suivants alimentent la base dans l'ordre fonctionnel, des r?f?rentiels de gouvernance jusqu'aux donn?es de billetterie et m?dias.
+\subsubsection{\bicsec{Mise en place des triggers d'intégrité métier}{}}
 
-
-\subsubsection{\bicsec{1. Insertion des conf?d?rations}{}}
-
-Charge les conf?d?rations continentales du mod?le.
+Regroupe les triggers PL/SQL de contrôle de cohérence et de règles métier.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des conf?d?rations (extrait)}, label={lst:ins1}]{../GlobalFoot/scripts/insert_data/01_insert_confederation.sql}
+\lstinputlisting[style=oraclesql, caption={Triggers d'intégrité métier}, label={lst:r1_triggers}]{scripts/04_triggers.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (59 lignes).}\end{quote}
+
+
+
+\subsubsection{\bicsec{Chargement des données}{de référence et métier}}
+
+Les scripts suivants alimentent la base dans l'ordre fonctionnel, des référentiels de gouvernance jusqu'aux données de billetterie et médias.
+
+
+\subsubsection{\bicsec{1. Insertion des confédérations}{}}
+
+Charge les confédérations continentales du modèle.
+
+
+\lstinputlisting[style=oraclesql, caption={Insertion des confédérations}, label={lst:ins1}]{scripts/01_insert_confederation.sql}
+
 
 
 
 \subsubsection{\bicsec{2. Insertion des associations nationales}{}}
 
-Charge les f?d?rations nationales rattach?es aux conf?d?rations.
+Charge les fédérations nationales rattachées aux confédérations.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des associations nationales (extrait)}, label={lst:ins2}]{../GlobalFoot/scripts/insert_data/02_insert_association_nationale.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des associations nationales}, label={lst:ins2}]{scripts/02_insert_association_nationale.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (233 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{3. Insertion des villes}{}}
 
-Charge les villes utilis?es par les installations et entit?s sportives.
+Charge les villes utilisées par les installations et entités sportives.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des villes (extrait)}, label={lst:ins3}]{../GlobalFoot/scripts/insert_data/03_insert_ville.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des villes}, label={lst:ins3}]{scripts/03_insert_ville.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (232 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{4. Insertion des ligues}{}}
 
-Charge les ligues nationales et leurs param?tres de comp?tition.
+Charge les ligues nationales et leurs paramètres de compétition.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des ligues (extrait)}, label={lst:ins4}]{../GlobalFoot/scripts/insert_data/04_insert_ligue.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des ligues}, label={lst:ins4}]{scripts/04_insert_ligue.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (180 lignes).}\end{quote}
 
 
 
@@ -215,9 +197,8 @@ Charge les ligues nationales et leurs param?tres de comp?tition.
 Charge les organes disciplinaires et leurs attributs de gouvernance.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des commissions de discipline (extrait)}, label={lst:ins5}]{../GlobalFoot/scripts/insert_data/05_insert_commission_discipline.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des commissions de discipline}, label={lst:ins5}]{scripts/05_insert_commission_discipline.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (44 lignes).}\end{quote}
 
 
 
@@ -226,31 +207,28 @@ Charge les organes disciplinaires et leurs attributs de gouvernance.
 Charge les organes de gestion arbitrale.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des commissions d'arbitrage (extrait)}, label={lst:ins6}]{../GlobalFoot/scripts/insert_data/06_insert_commission_arbitrage.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des commissions d'arbitrage}, label={lst:ins6}]{scripts/06_insert_commission_arbitrage.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (44 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{7. Insertion des organes antidopage}{}}
 
-Charge les structures de contr?le antidopage.
+Charge les structures de contrôle antidopage.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des organes antidopage (extrait)}, label={lst:ins7}]{../GlobalFoot/scripts/insert_data/07_insert_organe_antidopage.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des organes antidopage}, label={lst:ins7}]{scripts/07_insert_organe_antidopage.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (47 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{8. Insertion des ligues continentales}{}}
 
-Charge les comp?titions continentales de clubs.
+Charge les compétitions continentales de clubs.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des ligues continentales (extrait)}, label={lst:ins8}]{../GlobalFoot/scripts/insert_data/08_insert_ligue_continentale.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des ligues continentales}, label={lst:ins8}]{scripts/08_insert_ligue_continentale.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (58 lignes).}\end{quote}
 
 
 
@@ -259,29 +237,27 @@ Charge les comp?titions continentales de clubs.
 Charge les championnats nationaux et leurs saisons.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des championnats (extrait)}, label={lst:ins9}]{../GlobalFoot/scripts/insert_data/30_insert_championnat.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des championnats}, label={lst:ins9}]{scripts/30_insert_championnat.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (86 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{10. Insertion des coupes}{}}
 
-Charge les comp?titions ? ?limination directe.
+Charge les compétitions à élimination directe.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des coupes (extrait)}, label={lst:ins10}]{../GlobalFoot/scripts/insert_data/31_insert_coupe.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des coupes}, label={lst:ins10}]{scripts/31_insert_coupe.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (55 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{11. Insertion des types de match}{}}
 
-Charge les r?f?rentiels de types de rencontre.
+Charge les référentiels de types de rencontre.
 
 
-\lstinputlisting[style=oraclesql, caption={Insertion des types de match}, label={lst:ins11}]{../GlobalFoot/scripts/insert_data/32_insert_type_match.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des types de match}, label={lst:ins11}]{scripts/32_insert_type_match.sql}
 
 
 
@@ -290,71 +266,66 @@ Charge les r?f?rentiels de types de rencontre.
 Charge les clubs professionnels et leurs informations principales.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des clubs (extrait)}, label={lst:ins12}]{../GlobalFoot/scripts/insert_data/23_insert_club.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (232 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Insertion des clubs}, label={lst:ins12}]{scripts/23_insert_club.sql}
 
 
 
-\subsubsection{\bicsec{13. Insertion des ?quipes nationales}{}}
 
-Charge les s?lections nationales.
+\subsubsection{\bicsec{13. Insertion des équipes nationales}{}}
+
+Charge les sélections nationales.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des ?quipes nationales (extrait)}, label={lst:ins13}]{../GlobalFoot/scripts/insert_data/24_insert_equipe_nationale.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des équipes nationales}, label={lst:ins13}]{scripts/24_insert_equipe_nationale.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (128 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{14. Insertion des postes}{}}
 
-Charge les postes de jeu utilis?s par les joueurs.
+Charge les postes de jeu utilisés par les joueurs.
 
 
-\lstinputlisting[style=oraclesql, caption={Insertion des postes}, label={lst:ins14}]{../GlobalFoot/scripts/insert_data/25_insert_poste.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des postes}, label={lst:ins14}]{scripts/25_insert_poste.sql}
 
 
 
 \subsubsection{\bicsec{15. Insertion des stades}{}}
 
-Charge les stades et leurs caract?ristiques.
+Charge les stades et leurs caractéristiques.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des stades (extrait)}, label={lst:ins15}]{../GlobalFoot/scripts/insert_data/09_insert_stade.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (123 lignes).}\end{quote}
-
-
-
-\subsubsection{\bicsec{16. Insertion des centres d'entra?nement}{}}
-
-Charge les centres d'entra?nement des clubs.
-
-
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des centres d'entra?nement (extrait)}, label={lst:ins16}]{../GlobalFoot/scripts/insert_data/10_insert_centre_entrainement.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (59 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Insertion des stades}, label={lst:ins15}]{scripts/09_insert_stade.sql}
 
 
 
-\subsubsection{\bicsec{17. Insertion des acad?mies de jeunesse}{}}
 
-Charge les acad?mies de formation.
+\subsubsection{\bicsec{16. Insertion des centres d'entraînement}{}}
 
-
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des acad?mies de jeunesse (extrait)}, label={lst:ins17}]{../GlobalFoot/scripts/insert_data/11_insert_academie_jeunesse.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (48 lignes).}\end{quote}
+Charge les centres d'entraînement des clubs.
 
 
-
-\subsubsection{\bicsec{18. Insertion des salles de r??ducation}{}}
-
-Charge les structures m?dicales de r??ducation.
+\lstinputlisting[style=oraclesql, caption={Insertion des centres d'entraînement}, label={lst:ins16}]{scripts/10_insert_centre_entrainement.sql}
 
 
-\lstinputlisting[style=oraclesql, caption={Insertion des salles de r??ducation}, label={lst:ins18}]{../GlobalFoot/scripts/insert_data/12_insert_salle_reeducation.sql}
+
+
+\subsubsection{\bicsec{17. Insertion des académies de jeunesse}{}}
+
+Charge les académies de formation.
+
+
+\lstinputlisting[style=oraclesql, caption={Insertion des académies de jeunesse}, label={lst:ins17}]{scripts/11_insert_academie_jeunesse.sql}
+
+
+
+
+\subsubsection{\bicsec{18. Insertion des salles de rééducation}{}}
+
+Charge les structures médicales de rééducation.
+
+
+\lstinputlisting[style=oraclesql, caption={Insertion des salles de rééducation}, label={lst:ins18}]{scripts/12_insert_salle_reeducation.sql}
 
 
 
@@ -363,20 +334,18 @@ Charge les structures m?dicales de r??ducation.
 Charge les boutiques officielles des clubs.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des boutiques officielles (extrait)}, label={lst:ins19}]{../GlobalFoot/scripts/insert_data/13_insert_boutique_officielle.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (51 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Insertion des boutiques officielles}, label={lst:ins19}]{scripts/13_insert_boutique_officielle.sql}
 
 
 
-\subsubsection{\bicsec{20. Insertion des mus?es de club}{}}
 
-Charge les mus?es et espaces patrimoniaux.
+\subsubsection{\bicsec{20. Insertion des musées de club}{}}
+
+Charge les musées et espaces patrimoniaux.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des mus?es de club (extrait)}, label={lst:ins20}]{../GlobalFoot/scripts/insert_data/14_insert_musee_club.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des musées de club}, label={lst:ins20}]{scripts/14_insert_musee_club.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (48 lignes).}\end{quote}
 
 
 
@@ -385,9 +354,8 @@ Charge les mus?es et espaces patrimoniaux.
 Charge les espaces VIP des stades.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des zones VIP (extrait)}, label={lst:ins21}]{../GlobalFoot/scripts/insert_data/15_insert_zone_vip.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des zones VIP}, label={lst:ins21}]{scripts/15_insert_zone_vip.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (63 lignes).}\end{quote}
 
 
 
@@ -396,20 +364,18 @@ Charge les espaces VIP des stades.
 Charge les profils de joueurs.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des joueurs (extrait)}, label={lst:ins22}]{../GlobalFoot/scripts/insert_data/16_insert_joueur.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (339 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Insertion des joueurs}, label={lst:ins22}]{scripts/16_insert_joueur.sql}
 
 
 
-\subsubsection{\bicsec{23. Insertion des entra?neurs}{}}
 
-Charge les profils d'entra?neurs.
+\subsubsection{\bicsec{23. Insertion des entraîneurs}{}}
+
+Charge les profils d'entraîneurs.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des entra?neurs (extrait)}, label={lst:ins23}]{../GlobalFoot/scripts/insert_data/17_insert_entraineur.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des entraîneurs}, label={lst:ins23}]{scripts/17_insert_entraineur.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (135 lignes).}\end{quote}
 
 
 
@@ -418,9 +384,8 @@ Charge les profils d'entra?neurs.
 Charge les arbitres et leurs qualifications.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des arbitres (extrait)}, label={lst:ins24}]{../GlobalFoot/scripts/insert_data/18_insert_arbitre.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des arbitres}, label={lst:ins24}]{scripts/18_insert_arbitre.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (127 lignes).}\end{quote}
 
 
 
@@ -429,20 +394,18 @@ Charge les arbitres et leurs qualifications.
 Charge les assistants d'arbitrage.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des assistants d'arbitrage (extrait)}, label={lst:ins25}]{../GlobalFoot/scripts/insert_data/19_insert_assistant_arbitrage.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (41 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Insertion des assistants d'arbitrage}, label={lst:ins25}]{scripts/19_insert_assistant_arbitrage.sql}
 
 
 
-\subsubsection{\bicsec{26. Insertion du staff m?dical}{}}
 
-Charge les membres du staff m?dical.
+\subsubsection{\bicsec{26. Insertion du staff médical}{}}
+
+Charge les membres du staff médical.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion du staff m?dical (extrait)}, label={lst:ins26}]{../GlobalFoot/scripts/insert_data/20_insert_staff_medical.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion du staff médical}, label={lst:ins26}]{scripts/20_insert_staff_medical.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (57 lignes).}\end{quote}
 
 
 
@@ -451,9 +414,8 @@ Charge les membres du staff m?dical.
 Charge les recruteurs et leurs zones de prospection.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des recruteurs (extrait)}, label={lst:ins27}]{../GlobalFoot/scripts/insert_data/21_insert_recruteur.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des recruteurs}, label={lst:ins27}]{scripts/21_insert_recruteur.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (63 lignes).}\end{quote}
 
 
 
@@ -462,9 +424,8 @@ Charge les recruteurs et leurs zones de prospection.
 Charge les dirigeants de clubs et institutions.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des dirigeants (extrait)}, label={lst:ins28}]{../GlobalFoot/scripts/insert_data/22_insert_dirigeant.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des dirigeants}, label={lst:ins28}]{scripts/22_insert_dirigeant.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (75 lignes).}\end{quote}
 
 
 
@@ -473,9 +434,8 @@ Charge les dirigeants de clubs et institutions.
 Charge les contrats liant joueurs et clubs.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des contrats joueurs (extrait)}, label={lst:ins29}]{../GlobalFoot/scripts/insert_data/26_insert_contrat_joueur.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des contrats joueurs}, label={lst:ins29}]{scripts/26_insert_contrat_joueur.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (66 lignes).}\end{quote}
 
 
 
@@ -484,9 +444,8 @@ Charge les contrats liant joueurs et clubs.
 Charge les mouvements de transfert.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des transferts (extrait)}, label={lst:ins30}]{../GlobalFoot/scripts/insert_data/27_insert_transfert.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des transferts}, label={lst:ins30}]{scripts/27_insert_transfert.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (61 lignes).}\end{quote}
 
 
 
@@ -495,42 +454,38 @@ Charge les mouvements de transfert.
 Charge les historiques de blessures.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des blessures (extrait)}, label={lst:ins31}]{../GlobalFoot/scripts/insert_data/28_insert_blessure.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (51 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Insertion des blessures}, label={lst:ins31}]{scripts/28_insert_blessure.sql}
 
 
 
-\subsubsection{\bicsec{32. Insertion des ?quipes r?serves}{}}
 
-Charge les ?quipes r?serves rattach?es aux clubs.
+\subsubsection{\bicsec{32. Insertion des équipes réserves}{}}
+
+Charge les équipes réserves rattachées aux clubs.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des ?quipes r?serves (extrait)}, label={lst:ins32}]{../GlobalFoot/scripts/insert_data/29_insert_equipe_reserve.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des équipes réserves}, label={lst:ins32}]{scripts/29_insert_equipe_reserve.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (54 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{33. Insertion des matchs}{}}
 
-Charge les rencontres planifi?es ou jou?es.
+Charge les rencontres planifiées ou jouées.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des matchs (extrait)}, label={lst:ins33}]{../GlobalFoot/scripts/insert_data/33_insert_match.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des matchs}, label={lst:ins33}]{scripts/33_insert_match.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (111 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{34. Insertion des feuilles de match}{}}
 
-Charge les d?tails de match par ?quipe.
+Charge les détails de match par équipe.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des feuilles de match (extrait)}, label={lst:ins34}]{../GlobalFoot/scripts/insert_data/34_insert_match_detail.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des feuilles de match}, label={lst:ins34}]{scripts/34_insert_match_detail.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (105 lignes).}\end{quote}
 
 
 
@@ -539,31 +494,28 @@ Charge les d?tails de match par ?quipe.
 Charge les statistiques collectives et individuelles.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des statistiques de match (extrait)}, label={lst:ins35}]{../GlobalFoot/scripts/insert_data/35_insert_statistiques_match.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des statistiques de match}, label={lst:ins35}]{scripts/35_insert_statistiques_match.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (81 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{36. Insertion des classements}{}}
 
-Charge les classements de comp?tition.
+Charge les classements de compétition.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des classements (extrait)}, label={lst:ins36}]{../GlobalFoot/scripts/insert_data/36_insert_classement.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des classements}, label={lst:ins36}]{scripts/36_insert_classement.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (95 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{37. Insertion des buts}{}}
 
-Charge les ?v?nements de type but.
+Charge les événements de type but.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des buts (extrait)}, label={lst:ins37}]{../GlobalFoot/scripts/insert_data/37_insert_but.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des buts}, label={lst:ins37}]{scripts/37_insert_but.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (99 lignes).}\end{quote}
 
 
 
@@ -572,9 +524,8 @@ Charge les ?v?nements de type but.
 Charge les sanctions disciplinaires de match.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des cartons (extrait)}, label={lst:ins38}]{../GlobalFoot/scripts/insert_data/38_insert_carton.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des cartons}, label={lst:ins38}]{scripts/38_insert_carton.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (81 lignes).}\end{quote}
 
 
 
@@ -583,42 +534,38 @@ Charge les sanctions disciplinaires de match.
 Charge les changements de joueurs.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des remplacements (extrait)}, label={lst:ins39}]{../GlobalFoot/scripts/insert_data/39_insert_remplacement.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des remplacements}, label={lst:ins39}]{scripts/39_insert_remplacement.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (191 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{40. Insertion des tirs au but}{}}
 
-Charge les s?ances de tirs au but.
+Charge les séances de tirs au but.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des tirs au but (extrait)}, label={lst:ins40}]{../GlobalFoot/scripts/insert_data/40_insert_tir_au_but.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (86 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Insertion des tirs au but}, label={lst:ins40}]{scripts/40_insert_tir_au_but.sql}
 
 
 
-\subsubsection{\bicsec{41. Insertion des d?cisions arbitrage vid?o}{}}
 
-Charge les ?v?nements li?s ? l'arbitrage vid?o.
+\subsubsection{\bicsec{41. Insertion des décisions arbitrage vidéo}{}}
+
+Charge les événements liés à l'arbitrage vidéo.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des d?cisions arbitrage vid?o (extrait)}, label={lst:ins41}]{../GlobalFoot/scripts/insert_data/41_insert_arbitre_video.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des décisions arbitrage vidéo}, label={lst:ins41}]{scripts/41_insert_arbitre_video.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (74 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{42. Insertion des actions tactiques}{}}
 
-Charge les actions tactiques observ?es en match.
+Charge les actions tactiques observées en match.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des actions tactiques (extrait)}, label={lst:ins42}]{../GlobalFoot/scripts/insert_data/42_insert_action_tactique.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des actions tactiques}, label={lst:ins42}]{scripts/42_insert_action_tactique.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (83 lignes).}\end{quote}
 
 
 
@@ -627,53 +574,48 @@ Charge les actions tactiques observ?es en match.
 Charge les occasions de but.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des occasions de but (extrait)}, label={lst:ins43}]{../GlobalFoot/scripts/insert_data/43_insert_occasion_but.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des occasions de but}, label={lst:ins43}]{scripts/43_insert_occasion_but.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (129 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{44. Insertion des bookmakers}{}}
 
-Charge les op?rateurs de paris.
+Charge les opérateurs de paris.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des bookmakers (extrait)}, label={lst:ins44}]{../GlobalFoot/scripts/insert_data/44_insert_bookmaker.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (54 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Insertion des bookmakers}, label={lst:ins44}]{scripts/44_insert_bookmaker.sql}
 
 
 
-\subsubsection{\bicsec{45. Insertion des march?s de pari}{}}
 
-Charge les types de march?s de pari.
+\subsubsection{\bicsec{45. Insertion des marchés de pari}{}}
+
+Charge les types de marchés de pari.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des march?s de pari (extrait)}, label={lst:ins45}]{../GlobalFoot/scripts/insert_data/45_insert_marche_pari.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des marchés de pari}, label={lst:ins45}]{scripts/45_insert_marche_pari.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (60 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{46. Insertion des cotes de match}{}}
 
-Charge les cotes propos?es par march? et bookmaker.
+Charge les cotes proposées par marché et bookmaker.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des cotes de match (extrait)}, label={lst:ins46}]{../GlobalFoot/scripts/insert_data/46_insert_cote_match.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (144 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Insertion des cotes de match}, label={lst:ins46}]{scripts/46_insert_cote_match.sql}
 
 
 
-\subsubsection{\bicsec{47. Insertion des paris combin?s}{}}
 
-Charge les paris combin?s.
+\subsubsection{\bicsec{47. Insertion des paris combinés}{}}
+
+Charge les paris combinés.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des paris combin?s (extrait)}, label={lst:ins47}]{../GlobalFoot/scripts/insert_data/47_insert_pari_combine.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des paris combinés}, label={lst:ins47}]{scripts/47_insert_pari_combine.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (68 lignes).}\end{quote}
 
 
 
@@ -682,20 +624,18 @@ Charge les paris combin?s.
 Charge les grilles de pari.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des grilles de pari (extrait)}, label={lst:ins48}]{../GlobalFoot/scripts/insert_data/48_insert_grille_pari.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des grilles de pari}, label={lst:ins48}]{scripts/48_insert_grille_pari.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (43 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{49. Insertion des historiques de cotes}{}}
 
-Charge l'?volution des cotes.
+Charge l'évolution des cotes.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des historiques de cotes (extrait)}, label={lst:ins49}]{../GlobalFoot/scripts/insert_data/49_insert_historique_cote.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des historiques de cotes}, label={lst:ins49}]{scripts/49_insert_historique_cote.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (75 lignes).}\end{quote}
 
 
 
@@ -704,9 +644,8 @@ Charge l'?volution des cotes.
 Charge les limites de mise par contexte.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des limites de mise (extrait)}, label={lst:ins50}]{../GlobalFoot/scripts/insert_data/50_insert_limite_mise.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des limites de mise}, label={lst:ins50}]{scripts/50_insert_limite_mise.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (82 lignes).}\end{quote}
 
 
 
@@ -715,31 +654,28 @@ Charge les limites de mise par contexte.
 Charge les sponsors.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des sponsors (extrait)}, label={lst:ins51}]{../GlobalFoot/scripts/insert_data/51_insert_sponsor.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (53 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Insertion des sponsors}, label={lst:ins51}]{scripts/51_insert_sponsor.sql}
 
 
 
-\subsubsection{\bicsec{52. Insertion des ?quipementiers}{}}
 
-Charge les ?quipementiers.
+\subsubsection{\bicsec{52. Insertion des équipementiers}{}}
+
+Charge les équipementiers.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des ?quipementiers (extrait)}, label={lst:ins52}]{../GlobalFoot/scripts/insert_data/52_insert_equipementier.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des équipementiers}, label={lst:ins52}]{scripts/52_insert_equipementier.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (53 lignes).}\end{quote}
 
 
 
 \subsubsection{\bicsec{53. Insertion des tenues}{}}
 
-Charge les tenues et ?quipements.
+Charge les tenues et équipements.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des tenues (extrait)}, label={lst:ins53}]{../GlobalFoot/scripts/insert_data/53_insert_tenue.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des tenues}, label={lst:ins53}]{scripts/53_insert_tenue.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (206 lignes).}\end{quote}
 
 
 
@@ -748,9 +684,8 @@ Charge les tenues et ?quipements.
 Charge les billets de match.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des billets (extrait)}, label={lst:ins54}]{../GlobalFoot/scripts/insert_data/54_insert_billet.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des billets}, label={lst:ins54}]{scripts/54_insert_billet.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (120 lignes).}\end{quote}
 
 
 
@@ -759,31 +694,28 @@ Charge les billets de match.
 Charge les abonnements supporters.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des abonnements (extrait)}, label={lst:ins55}]{../GlobalFoot/scripts/insert_data/55_insert_abonnement.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (270 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Insertion des abonnements}, label={lst:ins55}]{scripts/55_insert_abonnement.sql}
 
 
 
-\subsubsection{\bicsec{56. Insertion des services de s?curit?}{}}
 
-Charge les dispositifs de s?curit?.
+\subsubsection{\bicsec{56. Insertion des services de sécurité}{}}
 
-
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des services de s?curit? (extrait)}, label={lst:ins56}]{../GlobalFoot/scripts/insert_data/56_insert_service_securite.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (110 lignes).}\end{quote}
+Charge les dispositifs de sécurité.
 
 
+\lstinputlisting[style=oraclesql, caption={Insertion des services de sécurité}, label={lst:ins56}]{scripts/56_insert_service_securite.sql}
 
-\subsubsection{\bicsec{57. Insertion des services d'hospitalit? VIP}{}}
+
+
+
+\subsubsection{\bicsec{57. Insertion des services d'hospitalité VIP}{}}
 
 Charge les prestations VIP.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des services d'hospitalit? VIP (extrait)}, label={lst:ins57}]{../GlobalFoot/scripts/insert_data/57_insert_hospitalite_vip.sql}
+\lstinputlisting[style=oraclesql, caption={Insertion des services d'hospitalité VIP}, label={lst:ins57}]{scripts/57_insert_hospitalite_vip.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (162 lignes).}\end{quote}
 
 
 
@@ -792,80 +724,73 @@ Charge les prestations VIP.
 Charge les services de nutrition.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des services de nutrition (extrait)}, label={lst:ins58}]{../GlobalFoot/scripts/insert_data/58_insert_service_nutrition.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (148 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Insertion des services de nutrition}, label={lst:ins58}]{scripts/58_insert_service_nutrition.sql}
 
 
 
-\subsubsection{\bicsec{59. Insertion des droits m?dia}{}}
 
-Charge les droits de diffusion et m?dias.
+\subsubsection{\bicsec{59. Insertion des droits média}{}}
 
-
-\lstinputlisting[style=oraclesql, firstline=1, lastline=40, caption={Insertion des droits m?dia (extrait)}, label={lst:ins59}]{../GlobalFoot/scripts/insert_data/59_insert_droits_media.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (171 lignes).}\end{quote}
+Charge les droits de diffusion et médias.
 
 
-
-\subsubsection{\bicsec{60. Orchestration du chargement des donn?es}{}}
-
-Script principal qui ex?cute l'ensemble des insertions de donn?es dans l'ordre pr?vu.
-
-
-\lstinputlisting[style=oraclesql, firstline=1, lastline=80, caption={Orchestration du chargement des donn?es (extrait)}, label={lst:ins60}]{scripts/insert_data/00_run_all_insert.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (162 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Insertion des droits média}, label={lst:ins59}]{scripts/59_insert_droits_media.sql}
 
 
 
-\subsection{\bicsec{Run 2 :}{V?rification et d?monstrations}}
 
-Ces scripts sont ex?cut?s apr?s le d?ploiement pour v?rifier la conformit?, interroger le mod?le objet, tester les collections, les m?thodes, les vues objet et les op?rations de mise ? jour.
+\subsubsection{\bicsec{60. Orchestration du chargement des données}{}}
 
-
-\subsubsection{\bicsec{1. Contr?le de conformit? globale}{}}
-
-V?rifie la conformit? globale du sch?ma, des objets et des contraintes attendues.
+Script principal qui exécute l'ensemble des insertions de données dans l'ordre prévu.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=80, caption={Contr?le de conformit? globale (extrait)}, label={lst:r2_verify}]{scripts/00_verify_conformity.sql}
+\lstinputlisting[style=oraclesql, caption={Orchestration du chargement des données}, label={lst:ins60}]{scripts/00_run_all_insert.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (216 lignes).}\end{quote}
+
+
+
+\subsection{\bicsec{Run 2 :}{Vérification et démonstrations}}
+
+Ces scripts sont exécutés après le déploiement pour vérifier la conformité, interroger le modèle objet, tester les collections, les méthodes, les vues objet et les opérations de mise à jour.
+
+
+\subsubsection{\bicsec{1. Contrôle de conformité globale}{}}
+
+Vérifie la conformité globale du schéma, des objets et des contraintes attendues.
+
+
+\lstinputlisting[style=oraclesql, caption={Contrôle de conformité globale}, label={lst:r2_verify}]{scripts/00_verify_conformity.sql}
+
 
 
 
 \subsubsection{\bicsec{2. Interrogation objet}{}}
 
-D?montre les requ?tes objet avec IS OF, TREAT, VALUE et REF.
+Démontre les requêtes objet avec IS OF, TREAT, VALUE et REF.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=80, caption={Interrogation objet (extrait)}, label={lst:r2_objq}]{../GlobalFoot/scripts/120_queries_object.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (218 lignes).}\end{quote}
-
-
-
-\subsubsection{\bicsec{3. Requ?tes sur les collections}{}}
-
-D?montre l'exploitation des collections avec TABLE() et les parcours par curseur.
-
-
-\lstinputlisting[style=oraclesql, firstline=1, lastline=80, caption={Requ?tes sur les collections (extrait)}, label={lst:r2_coll}]{../GlobalFoot/scripts/121_collections_queries.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (214 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Interrogation objet}, label={lst:r2_objq}]{scripts/120_queries_object.sql}
 
 
 
-\subsubsection{\bicsec{4. Tests PL/SQL des m?thodes}{}}
 
-Teste les constructeurs, m?thodes membres, statiques et de comparaison.
+\subsubsection{\bicsec{3. Requêtes sur les collections}{}}
+
+Démontre l'exploitation des collections avec TABLE() et les parcours par curseur.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=80, caption={Tests PL/SQL des m?thodes (extrait)}, label={lst:r2_meth}]{../GlobalFoot/scripts/120_methods_test.sql}
+\lstinputlisting[style=oraclesql, caption={Requêtes sur les collections}, label={lst:r2_coll}]{scripts/121_collections_queries.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (220 lignes).}\end{quote}
+
+
+
+\subsubsection{\bicsec{4. Tests PL/SQL des méthodes}{}}
+
+Teste les constructeurs, méthodes membres, statiques et de comparaison.
+
+
+\lstinputlisting[style=oraclesql, caption={Tests PL/SQL des méthodes}, label={lst:r2_meth}]{scripts/120_methods_test.sql}
+
 
 
 
@@ -874,20 +799,18 @@ Teste les constructeurs, m?thodes membres, statiques et de comparaison.
 Teste les vues objet, les triggers INSTEAD OF et l'insertion via vue.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=80, caption={Vues objet et triggers INSTEAD OF (extrait)}, label={lst:r2_views}]{../GlobalFoot/scripts/120_object_views.sql}
-
-\begin{quote}\small\textit{Extrait du script complet (346 lignes).}\end{quote}
+\lstinputlisting[style=oraclesql, caption={Vues objet et triggers INSTEAD OF}, label={lst:r2_views}]{scripts/120_object_views.sql}
 
 
 
-\subsubsection{\bicsec{6. D?monstration des mises ? jour}{}}
 
-D?montre les op?rations INSERT, UPDATE et DELETE sur le mod?le d?ploy?.
+\subsubsection{\bicsec{6. Démonstration des mises à jour}{}}
+
+Démontre les opérations INSERT, UPDATE et DELETE sur le modèle déployé.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=80, caption={D?monstration INSERT/UPDATE/DELETE (extrait)}, label={lst:r2_dml}]{scripts/12_insert_update_delete.sql}
+\lstinputlisting[style=oraclesql, caption={Démonstration INSERT/UPDATE/DELETE}, label={lst:r2_dml}]{scripts/12_insert_update_delete.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (82 lignes).}\end{quote}
 
 
 
@@ -896,12 +819,11 @@ D?montre les op?rations INSERT, UPDATE et DELETE sur le mod?le d?ploy?.
 
 \subsubsection{\bicsec{Script de rollback complet}{}}
 
-Supprime les triggers, vues, tables, types, s?quences et l'utilisateur GLOBALFOOT. Ce script est destructif et doit ?tre utilis? uniquement pour r?initialiser l'environnement.
+Supprime les triggers, vues, tables, types, séquences et l'utilisateur GLOBALFOOT. Ce script est destructif et doit être utilisé uniquement pour réinitialiser l'environnement.
 
 
-\lstinputlisting[style=oraclesql, firstline=1, lastline=120, caption={Script de rollback complet (extrait)}, label={lst:r3_rb}]{scripts/rollback_globalfoot.sql}
+\lstinputlisting[style=oraclesql, caption={Script de rollback complet}, label={lst:r3_rb}]{scripts/rollback_globalfoot.sql}
 
-\begin{quote}\small\textit{Extrait du script complet (126 lignes).}\end{quote}
 
 \section{\bicsec{CONCLUSION}{DU CHAPITRE}}
 

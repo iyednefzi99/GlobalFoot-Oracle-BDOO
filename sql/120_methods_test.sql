@@ -1,6 +1,7 @@
 -- ============================================================================
 -- SCRIPT : Bloc PL/SQL - Test de toutes les méthodes (Final)
 -- Projet : GlobalFoot (Oracle Objet-relationnel / SQL3)
+-- Réf. : Oracle Corp. (2023) Object-Relational Developer's Guide; Date (2004) Intro. to Database Systems; Booch et al. (2005) UML User Guide.
 -- Critère : Bloc PL/SQL de test de toutes les méthodes
 -- ============================================================================
 

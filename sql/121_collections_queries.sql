@@ -1,6 +1,7 @@
 -- ============================================================================
 -- SCRIPT : Collections imbriquées - TABLE() et CURSOR (Corrigé)
 -- Projet : GlobalFoot (Oracle Objet-relationnel / SQL3)
+-- Réf. : Oracle Corp. (2023) Object-Relational Developer's Guide; Date (2004) Intro. to Database Systems; Booch et al. (2005) UML User Guide.
 -- Critère : Collections imbriquées, requêtes de désemboîtement et CURSOR
 -- ============================================================================
 

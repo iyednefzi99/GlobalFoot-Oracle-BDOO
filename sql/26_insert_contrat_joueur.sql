@@ -1,4 +1,5 @@
 -- ============================================================================
+-- Réf. : Oracle Corp. (2023) Object-Relational Developer's Guide; Date (2004) Intro. to Database Systems; Booch et al. (2005) UML User Guide.
 -- SCRIPT : INSERT / MERGE — Package 4 : Contrat Joueur (Données réelles 2026)
 -- Projet : GlobalFoot
 -- Sources : transfermarkt.com

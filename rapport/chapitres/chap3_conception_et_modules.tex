@@ -1,4 +1,4 @@
-\chapter[Conception détaillée et modélisation du système]{\bichap{CONCEPTION DÉTAILLÉE}{ET MODÉLISATION DU SYSTÈME}}
+\chapter[Conception et modélisation du système]{\bichap{CONCEPTION}{ET MODÉLISATION DU SYSTÈME}}
 
 Ce chapitre présente la manière dont j’ai conçu le modèle GlobalFoot. L’idée est de passer de l’analyse fonctionnelle à une vraie structure objet, prête à être implémentée sous Oracle. Je présente d’abord les principes de conception, puis le détail des modules fonctionnels, et enfin le diagramme unifié qui donne une vue globale du système.
 
@@ -134,7 +134,7 @@ Cette section présente les huit modules du modèle GlobalFoot. Pour chaque modu
 \subsubsection{Spécification fonctionnelle et métier}
 Ce module représente la base administrative du football mondial. On y trouve les confédérations, les associations nationales, les villes, les ligues et les commissions spécialisées. Il permet de structurer la hiérarchie institutionnelle et de garder des liens cohérents entre les différentes entités.
 
-\subsubsection{Structure détaillée des classes et attributs}
+\subsubsection{Structure d\'etaill\'ee des classes et attributs}
 \begin{table}[H]
 \centering
 \scriptsize
@@ -169,7 +169,7 @@ Ce module représente la base administrative du football mondial. On y trouve le
 \thispagestyle{empty}
 \vspace*{\fill}
 \begin{center}
-\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package1_governance}
+\includegraphics[width=0.95\linewidth,height=0.85\textheight,keepaspectratio]{package1_governance}
 \end{center}
 \vspace*{\fill}
 \end{landscape}
@@ -177,9 +177,9 @@ Ce module représente la base administrative du football mondial. On y trouve le
 \subsection{\bicsec{MODULE 2 :}{INFRASTRUCTURES ET ÉQUIPEMENTS}}
 
 \subsubsection{Spécification fonctionnelle et métier}
-Ce module décrit les lieux et équipements utilisés dans le football professionnel. Il couvre les stades, les centres d’entraînement, les académies, les salles de rééducation, les boutiques, les musées et les zones VIP. Chaque installation est rattachée à une ville et peut être liée à un club.
+Ce module regroupe les infrastructures du football professionnel (stades, centres d’entraînement, académies, salles de rééducation, boutiques, musées, zones VIP), chacune rattachée à une ville et éventuellement à un club.
 
-\subsubsection{Structure détaillée des classes et attributs}
+\subsubsection{Structure d\'etaill\'ee des classes et attributs}
 \begin{table}[H]
 \centering
 \scriptsize
@@ -212,7 +212,7 @@ Ce module décrit les lieux et équipements utilisés dans le football professio
 \thispagestyle{empty}
 \vspace*{\fill}
 \begin{center}
-\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package2_infrastructures}
+\includegraphics[width=0.95\linewidth,height=0.85\textheight,keepaspectratio]{package2_infrastructures}
 \end{center}
 \vspace*{\fill}
 \end{landscape}
@@ -222,12 +222,12 @@ Ce module décrit les lieux et équipements utilisés dans le football professio
 \subsubsection{Spécification fonctionnelle et métier}
 Ce module regroupe les acteurs humains du système. La classe abstraite \texttt{Personne\_t} factorise les informations communes, puis les sous classes spécialisent les rôles : joueur, entraîneur, arbitre, assistant, staff médical, recruteur et dirigeant.
 
-\subsubsection{Structure détaillée des classes et attributs}
+\subsubsection{Structure d\'etaill\'ee des classes et attributs}
 \begin{table}[H]
 \centering
 \scriptsize
 \caption{Classes et attributs principaux du Package 3 (Personnes et Métiers)}
-\begin{tabular}{|p{3.0cm}|p{2.0cm}|p{5.8cm}|p{3.4cm}|}
+\begin{tabular}{|p{2.9cm}|p{2.5cm}|p{6cm}|p{3.9cm}|}
 \hline
 \rowcolor{BrandLight} \textbf{Classe} & \textbf{Héritage} & \textbf{Attributs principaux} & \textbf{Méthodes clés} \\
 \hline
@@ -255,7 +255,7 @@ Ce module regroupe les acteurs humains du système. La classe abstraite \texttt{
 \thispagestyle{empty}
 \vspace*{\fill}
 \begin{center}
-\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package3_personnes}
+\includegraphics[width=0.95\linewidth,height=0.85\textheight,keepaspectratio]{package3_personnes}
 \end{center}
 \vspace*{\fill}
 \end{landscape}
@@ -265,7 +265,7 @@ Ce module regroupe les acteurs humains du système. La classe abstraite \texttt{
 \subsubsection{ Spécification fonctionnelle et métier}
 Ce module gère les équipes et tout ce qui concerne leur effectif. On y retrouve les clubs, les sélections nationales, les postes, les contrats, les transferts, les blessures et les équipes réserves. Il permet de suivre la vie sportive et administrative d’une équipe.
 
-\subsubsection{ Structure détaillée des classes et attributs}
+\subsubsection{ Structure d\'etaill\'ee des classes et attributs}
 \begin{table}[H]
 \centering
 \scriptsize
@@ -298,7 +298,7 @@ Ce module gère les équipes et tout ce qui concerne leur effectif. On y retrouv
 \thispagestyle{empty}
 \vspace*{\fill}
 \begin{center}
-\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package4_equipes}
+\includegraphics[width=0.95\linewidth,height=0.85\textheight,keepaspectratio]{package4_equipes}
 \end{center}
 \vspace*{\fill}
 \end{landscape}
@@ -306,9 +306,9 @@ Ce module gère les équipes et tout ce qui concerne leur effectif. On y retrouv
 \subsection{\bicsec{MODULE 5 :}{COMPÉTITIONS ET MATCHS}}
 
 \subsubsection{ Spécification fonctionnelle et métier}
-Ce module s’occupe de l’organisation sportive. Il couvre les compétitions, les matchs, les feuilles de match, les statistiques et les classements. Il fait le lien entre les équipes, les arbitres, les stades et les résultats obtenus sur le terrain.
+Ce module couvre l’organisation sportive (compétitions, matchs, feuilles de match, statistiques, classements) et relie équipes, arbitres, stades et résultats.
 
-\subsubsection{ Structure détaillée des classes et attributs}
+\subsubsection{ Structure d\'etaill\'ee des classes et attributs}
 \begin{table}[H]
 \centering
 \scriptsize
@@ -341,7 +341,7 @@ Ce module s’occupe de l’organisation sportive. Il couvre les compétitions, 
 \thispagestyle{empty}
 \vspace*{\fill}
 \begin{center}
-\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package5_competitions}
+\includegraphics[width=0.95\linewidth,height=0.85\textheight,keepaspectratio]{package5_competitions}
 \end{center}
 \vspace*{\fill}
 \end{landscape}
@@ -351,7 +351,7 @@ Ce module s’occupe de l’organisation sportive. Il couvre les compétitions, 
 \subsubsection{ Spécification fonctionnelle et métier}
 Ce module permet d’enregistrer tout ce qui se passe pendant un match. La classe abstraite \texttt{EvenementJeu\_t} regroupe les informations communes aux buts, cartons, remplacements et tirs au but. On retrouve aussi les actions tactiques, les occasions de but et les informations liées à l’arbitrage vidéo.
 
-\subsubsection{ Structure détaillée des classes et attributs}
+\subsubsection{ Structure d\'etaill\'ee des classes et attributs}
 \begin{table}[H]
 \centering
 \scriptsize
@@ -384,7 +384,7 @@ Ce module permet d’enregistrer tout ce qui se passe pendant un match. La class
 \thispagestyle{empty}
 \vspace*{\fill}
 \begin{center}
-\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package6_evenements}
+\includegraphics[width=0.95\linewidth,height=0.85\textheight,keepaspectratio]{package6_evenements}
 \end{center}
 \vspace*{\fill}
 \end{landscape}
@@ -394,7 +394,7 @@ Ce module permet d’enregistrer tout ce qui se passe pendant un match. La class
 \subsubsection{ Spécification fonctionnelle et métier}
 Ce module couvre la partie paris sportifs et certains aspects financiers liés aux partenaires. Il permet de gérer les bookmakers, les marchés, les cotes, l’historique des variations, les limites de mise, les paris combinés, les grilles et les sponsors.
 
-\subsubsection{ Structure détaillée des classes et attributs}
+\subsubsection{ Structure d\'etaill\'ee des classes et attributs}
 \begin{table}[H]
 \centering
 \scriptsize
@@ -427,7 +427,7 @@ Ce module couvre la partie paris sportifs et certains aspects financiers liés a
 \thispagestyle{empty}
 \vspace*{\fill}
 \begin{center}
-\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package7_paris_finance}
+\includegraphics[width=0.95\linewidth,height=0.85\textheight,keepaspectratio]{package7_paris_finance}
 \end{center}
 \vspace*{\fill}
 \end{landscape}
@@ -437,7 +437,7 @@ Ce module couvre la partie paris sportifs et certains aspects financiers liés a
 \subsubsection{ Spécification fonctionnelle et métier}
 Ce dernier module regroupe les services liés à l’exploitation quotidienne des clubs et des matchs. Il concerne les équipementiers, les tenues, les billets, les abonnements, la sécurité, l’hospitalité VIP, la nutrition et les droits média.
 
-\subsubsection{ Structure détaillée des classes et attributs}
+\subsubsection{ Structure d\'etaill\'ee des classes et attributs}
 \begin{table}[H]
 \centering
 \scriptsize
@@ -470,7 +470,7 @@ Ce dernier module regroupe les services liés à l’exploitation quotidienne de
 \thispagestyle{empty}
 \vspace*{\fill}
 \begin{center}
-\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{package8_billetterie}
+\includegraphics[width=0.95\linewidth,height=0.85\textheight,keepaspectratio]{package8_billetterie}
 \end{center}
 \vspace*{\fill}
 \end{landscape}
@@ -483,11 +483,11 @@ Après avoir présenté les huit modules séparément, il est utile d’avoir un
 \thispagestyle{empty}
 \vspace*{\fill}
 \begin{center}
-\includegraphics[width=\linewidth,height=\textheight,keepaspectratio]{project_globalfoot_complet}
+\includegraphics[width=0.95\linewidth,height=0.85\textheight,keepaspectratio]{project_globalfoot_complet}
 \end{center}
 \vspace*{\fill}
 \end{landscape}
 
 \section{\bicsec{CONCLUSION}{DU CHAPITRE}}
 
-Ce chapitre a présenté la conception détaillée du système GlobalFoot. Nous avons vu les principes de modélisation, la hiérarchie des classes, les associations, les méthodes, les règles métier, puis le détail de chaque module fonctionnel. Le diagramme unifié clôture cette partie en donnant une vision complète du modèle. Le chapitre suivant se concentre sur l’implémentation Oracle SQL3.
+Ce chapitre a présenté la conception et la modélisation du système GlobalFoot. Nous avons vu les principes de modélisation, la hiérarchie des classes, les associations, les méthodes, les règles métier, puis le détail de chaque module fonctionnel. Le diagramme unifié clôture cette partie en donnant une vision complète du modèle. Le chapitre suivant se concentre sur l’implémentation Oracle SQL3.

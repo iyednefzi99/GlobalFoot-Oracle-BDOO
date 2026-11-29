@@ -1,6 +1,7 @@
 -- ============================================================================
 -- SCRIPT : Vues objet et déclencheurs INSTEAD OF (Exécution sans erreur)
 -- Projet : GlobalFoot (Oracle Objet-relationnel / SQL3)
+-- Réf. : Oracle Corp. (2023) Object-Relational Developer's Guide; Date (2004) Intro. to Database Systems; Booch et al. (2005) UML User Guide.
 -- Critère : Vue objet + déclencheur INSTEAD OF + test CRUD via vue
 -- ============================================================================
 

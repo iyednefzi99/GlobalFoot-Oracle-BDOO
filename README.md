@@ -1,4 +1,4 @@
-# ⚽ GlobalFoot — Modèle de données de gestion de football professionnel
+# ⚽ GlobalFoot - Modèle de données de gestion de football professionnel
 
 ## Présentation
 

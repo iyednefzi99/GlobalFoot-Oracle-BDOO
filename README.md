@@ -33,29 +33,30 @@ Le modèle comprend **6 packages fonctionnels**, une **hiérarchie de classes po
 
 ```
 .
-├── GlobalFoot/
-│   ├── README.md
-│   ├── docs/
-│   └── scripts/
-│       ├── 00_run_all.sql
-│       ├── 00_verify_conformity.sql
-│       ├── 01_create_user_globalfoot.sql
-│       ├── 02_creation_types_tables_contraintes_ref.sql
-│       ├── 03_createclass.sql
-│       ├── 04_triggers.sql
-│       ├── 12_insert_update_delete.sql
-│       ├── 120_methods_test.sql
-│       ├── 120_object_views.sql
-│       ├── 120_queries_object.sql
-│       ├── 121_collections_queries.sql
-│       ├── rollback_globalfoot.sql
-│       └── insert_data/
-└── rapport/
+├── README.md
+├── .gitignore
+├── docs/                  # Documentation et supports
+├── diagrams/
+│   └── sources/           # Diagrammes PlantUML (.puml)
+├── sql/                   # Scripts Oracle BDOO
+│   ├── 00_run_all.sql
+│   ├── 00_verify_conformity.sql
+│   ├── 01_create_user_globalfoot.sql
+│   ├── 02_creation_types_tables_contraintes_ref.sql
+│   ├── 03_createclass.sql
+│   ├── 04_triggers.sql
+│   ├── 12_insert_update_delete.sql
+│   ├── 120_methods_test.sql
+│   ├── 120_object_views.sql
+│   ├── 120_queries_object.sql
+│   ├── 121_collections_queries.sql
+│   ├── rollback_globalfoot.sql
+│   └── insert_data/
+└── rapport/               # Rapport LaTeX
     ├── main.tex
     ├── chapitres/
     ├── figures/
-    ├── diagrams/
-    └── scripts/
+    └── ...
 ```
 
 ## ✅ Critères d'évaluation de l'atelier couverts
@@ -74,42 +75,44 @@ Le projet a été conçu pour répondre à l'ensemble des 19 critères de l'acti
 
 ## 🚀 Déploiement rapide (Oracle)
 
+Exécuter les scripts depuis la racine du projet (ou adapter les chemins) :
+
 ```sql
 -- 1. Créer l'utilisateur
-@scripts/01_create_user_globalfoot.sql
+@sql/01_create_user_globalfoot.sql
 
 -- 2. Créer les types, tables et contraintes
-@scripts/02_creation_types_tables_contraintes_ref.sql
+@sql/02_creation_types_tables_contraintes_ref.sql
 
 -- 3. Créer le corps des types (méthodes)
-@scripts/03_createclass.sql
+@sql/03_createclass.sql
 
 -- 4. Créer les triggers d'intégrité et de PK
-@scripts/04_triggers.sql
+@sql/04_triggers.sql
 
 -- 5. Alimenter la base
-@scripts/insert_data/00_run_all_insert.sql
+@sql/insert_data/00_run_all_insert.sql
 
 -- 6. Tester UPDATE / DELETE
-@scripts/12_insert_update_delete.sql
+@sql/12_insert_update_delete.sql
 
 -- 7. Interroger la base
-@scripts/120_queries_object.sql
-@scripts/121_collections_queries.sql
+@sql/120_queries_object.sql
+@sql/121_collections_queries.sql
 
 -- 8. Tester les méthodes
-@scripts/120_methods_test.sql
+@sql/120_methods_test.sql
 
 -- 9. Tester les vues objet
-@scripts/120_object_views.sql
+@sql/120_object_views.sql
 
 -- 10. Vérifier la conformité
-@scripts/00_verify_conformity.sql
+@sql/00_verify_conformity.sql
 ```
 
 ## 📄 Rapport
 
-Le rapport détaillé (LaTeX) se trouve dans [`../rapport/main.tex`](../rapport/main.tex) et couvre la conception, l'implémentation Oracle BDOO, et la validation technique des 19 critères d'évaluation.
+Le rapport détaillé (LaTeX) se trouve dans [`rapport/main.tex`](rapport/main.tex) et couvre la conception, l'implémentation Oracle BDOO, et la validation technique des 19 critères d'évaluation.
 
 ## 👥 Auteurs
 

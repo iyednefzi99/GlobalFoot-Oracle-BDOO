@@ -1,83 +1,41 @@
-# ⚽ GlobalFoot — Modèle de données de gestion de football professionnel
+# ⚽ GlobalFoot — Rapport
 
 ## Présentation
 
-**GlobalFoot** est un système de gestion de football professionnel complet, modélisé en **bases de données orientées-objet (BDOO)** sous Oracle (SQL3). Il couvre la réalité quotidienne du football : gouvernance internationale (FIFA, confédérations, fédérations nationales), infrastructures sportives, acteurs (joueurs, entraîneurs, arbitres, staff médical), équipes (clubs et sélections nationales), compétitions (ligues, coupes), matchs et feuilles de match, événements de jeu (buts, cartons, remplacements, tirs au but), statistiques détaillées, paris sportifs et cotes, sponsoring, équipementiers, tenues, billetterie, sécurité et contrats/transferts de joueurs.
+Ce dossier contient le **rapport LaTeX** du projet **GlobalFoot** : un modèle de données de gestion de football professionnel implémenté en **Oracle Objet-relationnel (SQL3)**.
 
 Réalisé dans le cadre du **Mastère Professionnel M1 MDLNT** (Développement Logiciel et Nouvelles Technologies) à l'**ISI - Institut Supérieur d'Informatique, Université Tunis El Manar**.
 
 **Auteur :** NEFZI Iyed  
 **Emails :** nefziiyed0@gmail.com | nefzi.iyed@etudiant-isi.utm.tn
 
-Le modèle comprend **6 packages fonctionnels**, une **hiérarchie de classes polymorphe** (5 classes abstraites), des **associations 1:N et N:M matérialisées**, des **références objet Oracle (REF)**, des **collections imbriquées**, et des **méthodes PL/SQL** (constructeurs, membres, statiques, MAP/ORDER, OVERRIDING).
+## 📁 Contenu
 
-## 📦 Structure des packages
+- `main.tex` — point d'entrée du rapport
+- `chapitres/` — chapitres du rapport
+- `figures/` — figures et diagrammes exportés
+- `theme.sty`, `capa.tex`, `resumo.tex`, `annexes.tex`, `references.bib` — ressources LaTeX
 
-| Package | Contenu principal |
-|---------|-------------------|
-| **1. Gouvernance & Infrastructures** | Confédération, Pays, Ville, InstallationSportive (abstraite), Stade, Lieu |
-| **2. Acteurs & Équipes** | Personne (abstraite), Joueur, Manager, Entraîneur, Arbitre, AssistantArbitre, Poste, Équipe (abstraite), Club, ÉquipeNationale, ÉquipeEntraîneur (N:M), StaffMédical, Blessure, ContratJoueur, Transfert, Recruteur, RapportRecrutement, Dirigeant, CentreFormation, ÉquipeRéserve |
-| **3. Compétitions & Matchs** | Compétition (abstraite), Ligue, Coupe, Match, MatchDetail (association 1:N), MatchDetailedStats, Résultat, TypeMatch |
-| **4. Événements & Statistiques** | ÉvénementJeu (abstraite), But, Carton, Remplacement, TirsAuBut, ArbitreVideo |
-| **5. Paris Sportifs & Cotes** | Bookmaker, MarchéPari, CoteMatch (association N:M) |
-| **6. Administration & Billetterie** | Sponsor, Équipementier, Tenue, Billet, Abonnement, ServiceSécurité |
+## 🔗 Ressources liées
 
-## 🛠 Stack technique
-
-- **SGBD :** Oracle Database (Objet-relationnel, PL/SQL)
-- **Types objet :** `CREATE TYPE ... AS OBJECT` avec héritage `UNDER`, `NOT INSTANTIABLE NOT FINAL`, `REF`
-- **Tables :** `CREATE TABLE ... OF type_t` avec contraintes PK, NOT NULL, UNIQUE, CHECK, REFERENCES, SCOPE
-- **Collections :** `TYPE ... IS TABLE OF ...` imbriquées
-- **Triggers :** Intégrité métier, clé primaire composite (N:M), anti-suppression, INSTEAD OF sur vues
-- **Requêtes avancées :** `TREAT`, `OBJECT_VALUE`, `IS OF`, `REF`, `DEREF`, `VALUE()`, `TABLE()`, `CURSOR`
-- **Vues :** Vues objet `OF type_t` avec déclencheur `INSTEAD OF INSERT`
-- **Modélisation :** PlantUML (6 diagrammes par package + 1 diagramme unifié)
-- **Rapport :** LaTeX (thème rouge/noir/blanc, 5 chapitres)
-
-## 📁 Arborescence
-
-Voir `AGENTS.md` pour l'arborescence détaillée.
-
-## ✅ Critères d'évaluation de l'atelier couverts
-
-Le projet a été conçu pour répondre à l'ensemble des 19 critères de l'activité Atelier :
-
-1. **Diagramme de classes** original avec hiérarchie, associations 1:N et N:M, méthodes membre/statique/constructeur
-2. **Script de création** : types, sous-classes, REF, tables, contraintes PK et références
-3. **Trigger de clé primaire** sur table d'association plusieurs-à-plusieurs
-4. **Mise à jour** : INSERT, UPDATE, DELETE
-5. **Interrogation** : TREAT, OBJECT_VALUE, IS OF sur la hiérarchie ; REF sur les classes liées
-6. **Collections imbriquées**, requêtes de désemboîtement (TABLE) et CURSOR
-7. **Méthodes** : constructeurs, membres, statiques, MAP/ORDER, surcharge OVERRIDING
-8. **Bloc PL/SQL** de test de toutes les méthodes
-9. **Vues objet** + trigger INSTEAD OF utilisé pour l'insertion
+- Scripts SQL (canonique) : [`../sql/`](../sql/)
+- Diagrammes PlantUML (source) : [`../diagrams/sources/`](../diagrams/sources/)
+- Documentation : [`../docs/`](../docs/)
 
 ## 🚀 Déploiement rapide (Oracle)
 
+Les scripts SQL sont centralisés dans `../sql/`. Exécution depuis la racine du projet :
+
 ```sql
--- 1. Créer l'utilisateur
-@scripts/01_create_user_globalfoot.sql
-
--- 2. Créer les types, tables et contraintes
-@scripts/02_creation_types_tables_contraintes_ref.sql
-
--- 3. Créer le corps des types (méthodes)
-@scripts/03_createclass.sql
-
--- 4. Créer les triggers d'intégrité et de PK
-@scripts/04_triggers.sql
-
--- 5. Alimenter la base
-@scripts/insert_data/00_run_all_insert.sql
-
--- 6. Vérifier la conformité (19 critères)
-@scripts/00_verify_conformity.sql
+@sql/01_create_user_globalfoot.sql
+@sql/02_creation_types_tables_contraintes_ref.sql
+@sql/03_createclass.sql
+@sql/04_triggers.sql
+@sql/insert_data/00_run_all_insert.sql
+@sql/12_insert_update_delete.sql
+@sql/00_verify_conformity.sql
 ```
 
-## 📄 Rapport
+## 📄 Compilation
 
-Le rapport détaillé (LaTeX) se trouve dans `main.tex` et couvre la conception, l'implémentation Oracle BDOO, et la validation technique des 19 critères d'évaluation.
-
-## 👥 Auteur
-
-Projet réalisé par **NEFZI Iyed** dans le cadre de l'activité Atelier BDOO (Bases de Données Orientées Objet) — ISI Tunis, Master 1 MDLNT, Année universitaire 2026-2027.
+Compiler `main.tex` avec une chaîne LaTeX standard (par exemple `latexmk -pdf main.tex`) depuis ce dossier.

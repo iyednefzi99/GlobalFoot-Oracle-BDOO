@@ -1,5 +1,5 @@
 # ⚽ GlobalFoot - Modèle de données de gestion de football professionnel
-
+![Main Page](main_page-0001.jpg)
 ## Présentation
 
 **GlobalFoot** est un système de gestion de football professionnel complet, modélisé en **bases de données orientées-objet (BDOO)** sous Oracle (SQL3). Il couvre la réalité quotidienne du football : gouvernance internationale (FIFA, confédérations, fédérations nationales), infrastructures sportives, acteurs (joueurs, entraîneurs, arbitres, staff médical), équipes (clubs et sélections nationales), compétitions (ligues, coupes), matchs et feuilles de match, événements de jeu (buts, cartons, remplacements, tirs au but), statistiques détaillées, paris sportifs et cotes, sponsoring, équipementiers, tenues, billetterie, sécurité et contrats/transferts de joueurs.
